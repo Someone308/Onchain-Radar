@@ -1,0 +1,42 @@
+name: radar
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # каждые 30 минут
+  workflow_dispatch:
+    inputs:
+      force_heavy:
+        description: "Обновить DefiLlama принудительно"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect + alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RADAR_FORCE_HEAVY: ${{ inputs.force_heavy && '1' || '0' }}
+        run: python radar/collect.py
+      - name: Commit data
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add docs/data/latest.json data/state.json
+          git diff --cached --quiet || git commit -m "data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash -X ours || true
+          git push
