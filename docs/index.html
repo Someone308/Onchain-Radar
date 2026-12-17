@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радар ликвидности и лаунчпадов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mute:light-dark(#5a6b80,#93a5ba);--line:light-dark(#dfe7ef,#1d3048);--sky:#4fb3e8;--skyd:light-dark(#2f8fc6,#4fb3e8);--band:light-dark(#4fb3e8,#123a5c);--bandink:light-dark(#0b1d33,#eaf5fd);--acc:#ff7a1a;--up:light-dark(#0f8a4f,#4fd08f);--dn:light-dark(#c2361b,#ff7d66);--card:light-dark(#f4f8fb,#102236)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+a{color:var(--skyd)}
+.scroll{overflow-x:auto}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:4px 7px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.tag.nat{border-color:var(--acc);color:var(--acc)}.tag.cl{border-color:var(--skyd);color:var(--skyd)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.band{background:var(--band);color:var(--bandink);padding:26px 0 30px}
+.band .meta{font-size:14px;opacity:.85;margin-bottom:10px}
+.band h1{font-size:clamp(28px,4.4vw,48px);max-width:24ch}
+.band h1 b{background:light-dark(#ffd2b0,transparent);color:light-dark(#0b1d33,var(--acc));padding:0 .12em;border-radius:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+.cd{background:light-dark(#ffffff,#0e2a44);color:var(--ink);border-radius:12px;padding:14px 14px 10px}
+.cd h3{font-size:20px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cd .big{font:600 28px/1.1 Outfit,Inter,sans-serif;margin:8px 0 2px}
+.cd .sub,.cd .cap{font-size:13px;color:var(--mute)}
+.cd dl{display:grid;grid-template-columns:auto auto;gap:3px 10px;margin:10px 0 6px;font-size:13.5px}
+.cd dt{color:var(--mute)}.cd dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.cd svg{display:block;width:100%;height:34px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(24px,3.2vw,34px);max-width:32ch}
+.intro{max-width:74ch;color:var(--mute);margin:10px 0 16px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.ctl button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible,.ctl select:focus-visible,th button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl label{font-size:14px;color:var(--mute)}
+.ctl select{font:16px Inter,sans-serif;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:end;vertical-align:middle;white-space:nowrap}
+th:first-child,td:first-child{text-align:start;white-space:normal}
+th{font-weight:600;color:var(--mute);font-size:13px}
+th button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:6px 0}
+tr.tg td:first-child{font-weight:600}tr.tg td:first-child::after{content:"★";color:var(--acc);margin-inline-start:6px;font-size:12px}
+.bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-inline-start:6px}
+.note{font-size:13px;color:var(--mute);margin-top:12px;max-width:82ch}
+.lp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) 120px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.lp .nm{font-weight:600}.lp .ch{font-size:13px;color:var(--mute)}
+.lp .fx{font-variant-numeric:tabular-nums;text-align:end}.lp .fx b{font:600 18px Outfit,Inter,sans-serif}
+.lp svg{width:120px;height:32px;display:block}
+.st{font-size:12px;padding:3px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.st.new{background:var(--acc);color:#1a0d00}.st.up{background:light-dark(#d8f3e5,#11402a)}.st.dn{background:light-dark(#fde3dc,#4a1d14)}.st.ok{background:var(--card)}
+@media(max-width:700px){.lp{grid-template-columns:minmax(0,1fr) auto}.lp .ch2{grid-column:1/-1}.lp svg{grid-column:1/-1;width:100%}}
+.al{display:grid;gap:8px}.al div{padding:10px 12px;border-radius:10px;background:var(--card);font-size:15px}.al time{display:block;font-size:12px;color:var(--mute)}
+.venue{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.venue h3{font-size:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.venue .row{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0;font-variant-numeric:tabular-nums}
+.venue ul{margin:6px 0 0;padding-inline-start:18px;font-size:13.5px}
+.chart{position:relative}.chart svg{width:100%;height:300px;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:14px 0}
+.facts div{border-top:3px solid var(--sky);padding-top:8px}.facts b{display:block;font:600 24px Outfit,Inter,sans-serif}.facts span{font-size:13px;color:var(--mute)}
+#err{display:none;background:var(--dn);color:#fff;padding:12px 20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="err"></div>
+<header class="band"><div class="w">
+ <div class="meta" id="meta">Загружаю данные…</div>
+ <h1 id="headline">Радар ликвидности и лаунчпадов</h1>
+ <div class="cards" id="cards"></div>
+</div></header>
+
+<section id="alerts"><div class="w">
+ <h2>Последние сигналы</h2>
+ <p class="intro">То же, что уходит в Telegram. Каждый сигнал повторяется не чаще раза в сутки.</p>
+ <div class="al" id="alist"></div>
+</div></section>
+
+<section id="chains"><div class="w">
+ <h2>Куда течёт ликвидность: все сети</h2>
+ <p class="intro">Главная колонка: изменение стейблкоинов в сети, это чистые деньги. <span class="tag nat">нативный</span> значит, что TVL в основном в собственном токене сети и его рост может быть ростом цены; <span class="tag cl">ETH/стейблы</span> значит, что своего токена нет. «TVL сверх цены» = рост TVL минус рост цены токена (или ETH).</p>
+ <div class="ctl" id="chctl"><button data-f="t" aria-pressed="false">Только мои 5 сетей</button><button data-f="c" aria-pressed="false">Только без своего токена</button></div>
+ <div class="scroll"><table class="stack" id="chtab"><thead><tr>
+  <th><button data-k="n">Сеть</button></th><th><button data-k="st">Стейблы</button></th><th><button data-k="s7">Стейблы 7д</button></th><th><button data-k="s30">Стейблы 30д ▼</button></th><th><button data-k="tvl">TVL</button></th><th><button data-k="t30">TVL 30д</button></th><th><button data-k="px30">Цена токена 30д</button></th><th><button data-k="xs">TVL сверх цены</button></th><th><button data-k="v7">DEX 7д</button></th><th><button data-k="v30c">DEX 30д к пред.</button></th><th><button data-k="born">Запуск</button></th>
+ </tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="bridges"><div class="w">
+ <h2>Мосты по активам: что зашло в канонические мосты</h2>
+ <p class="intro">Читается напрямую из Ethereum: ETH на контракте моста (OptimismPortal или ETHLockbox) и токены на L1StandardBridge. Это нижняя оценка: сторонние мосты (Relay, Across) сюда не входят. Изменения за 1/7/30 дней появляются по мере накопления истории.</p>
+ <div class="scroll"><table class="stack" id="brtab"><thead><tr><th>Сеть</th><th>ETH в мосту</th><th>1д</th><th>7д</th><th>30д</th><th>USDC</th><th>USDT</th><th>WBTC</th><th>cbBTC</th></tr></thead><tbody></tbody></table></div>
+ <p class="note" id="brnote"></p>
+</div></section>
+
+<section id="launchpads"><div class="w">
+ <h2>Лаунчпады с реальной активностью</h2>
+ <p class="intro">Отбор по комиссиям трейдеров (DefiLlama). Фабрика скам-токенов без ликвидности почти не даёт комиссий. Статус: <span class="st new">новый</span> до 45 дней, <span class="st up">разгон</span> +50% н/н, <span class="st dn">затухает</span> −50% н/н.</p>
+ <div class="ctl" id="lpctl"></div>
+ <div class="ctl"><label for="minf">Комиссии за 7 дней от</label><select id="minf"><option value="300">$300</option><option value="1000" selected>$1,000</option><option value="5000">$5,000</option><option value="25000">$25,000</option></select>
+ <label for="lsort">Сортировка</label><select id="lsort"><option value="f7">Комиссии 7д</option><option value="c7">Рост к пред. неделе</option><option value="age">Самые молодые</option></select></div>
+ <div id="lplist"></div>
+</div></section>
+
+<section id="venues"><div class="w">
+ <h2>Площадки по пулам: видно раньше DefiLlama</h2>
+ <p class="intro">GeckoTerminal по каждой сети: новые и самые активные пулы, сгруппированные по площадке. «Живой пул» = ликвидность от $5k и от 10 покупателей за сутки. Площадки, похожие на лаунчпады, идут первыми.</p>
+ <div class="ctl" id="vnctl"></div>
+ <div id="vnlist"></div>
+</div></section>
+
+<section id="case-pons"><div class="w">
+ <h2>Как выглядел сигнал: Pons V2 на Robinhood, август</h2>
+ <div class="facts"><div><b>$2.2k</b><span>3 авг, первый день</span></div><div><b>$160k</b><span>7 авг, 5-й день: ×70</span></div><div><b>$983k</b><span>25 авг: начало взрыва</span></div><div><b>$11.1M</b><span>5 сен: пик комиссий за день</span></div></div>
+ <div class="chart" id="c1"><svg></svg><div class="tip"></div></div>
+ <p class="note">Комиссии лаунчпада по дням, логарифмическая шкала; синяя линия: DEX-объём Robinhood Chain. Сигнал был виден на 4–5-й день, за три недели до взрыва.</p>
+</div></section>
+<section id="case-montra"><div class="w">
+ <h2>Как выглядит затухание: Montra на Elysium</h2>
+ <div class="facts"><div><b>$781k</b><span>1 дек: пик за день</span></div><div><b>$27k</b><span>16 дек: −96% от пика</span></div></div>
+ <div class="chart" id="c2"><svg></svg><div class="tip"></div></div>
+</div></section>
+
+<script>
+{
+const CASES={P:{s:"2026-08-03",v:[2.2,31.9,37.1,47.2,160.4,185.5,128.4,220,101.1,180.9,288.8,517,259.4,139.1,160.7,236.2,196.1,154.3,260.9,253.6,221.4,349.7,983.2,1195.8,2089.4,1773.2,3460.5,4704.1,4382.4,4221.6,5702.1,6085.3,8750.6,11055.2,8383.8,8293.1,8448.5,6344,5633.6,6201.9,5683.9,6134.9,5186.8,3989.6,2407.7,2947,2860.9,3022,1979.2,3266.5,2496.1,2376.7,1772.3,1528.2,1645.3,1253.8,1385.7,1579.7,1644.3,1331.9,1364.5,1043.8,852.4,870.3,681.6,609.2,515.3,546.1,445.1,329.5,590.2,415,535.8,433.6]},R:{s:"2026-07-15",v:[836,734,632,537,483,644,647,746,680,568,373,458,626,499,595,446,364,260,268,371,356,550,643,451,331,505,691,534,552,471,496,313,329,494,475,546,552,680,514,526,681,760,888,893,994,1078,1557,1795,2237,2690,2625,3656,2555,2598,2062,2063,1902,1936,2827,1651,1486,2001,1753,1540,1564,1569,1127,1083,1769,1499,1422,1411,1297,786,883,1490,1527,1407,1422,1239,679,910,1088,872,1021,1129,758,565,545,971,1092,1132,998]},M:{s:"2026-11-05",v:[53,87.8,95.2,76.2,265,562.6,175.8,71.4,45.6,12.8,8.1,40.4,12.3,19.7,14.6,9,9.2,3.3,25.5,17.9,39.9,187.1,400.9,356.9,583.3,775.2,780.6,581.5,260.2,187.8,94.5,194.9,210.7,152.9,124.1,57.8,49.2,35.6,21.4,27.8,31.3,27]},E:{s:"2026-11-05",v:[8,7.8,10.1,16.2,49.5,91.3,61.5,39.7,43.8,26.5,13.3,20.1,16.7,11.6,13.1,8.6,6.4,3.9,12.7,8.6,10.7,38,63.9,48.6,77.8,93.9,133.6,106.9,83.9,66.7,42.9,40,40.6,31.3,30.3,18.4,15.3,9.9,12.4,42.7,21.1,35.1]}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=m=>{if(m==null)return'н/д';const a=Math.abs(m),s=m<0?'−':'';return a>=1000?s+'$'+(a/1000).toFixed(a>=10000?0:1)+'B':a>=1?s+'$'+a.toFixed(a>=100?0:1)+'M':s+'$'+(a*1000).toFixed(0)+'k'};
+const dusd=m=>m==null?'н/д':(m>0?'+':'')+usd(m);
+const k=v=>{if(v==null)return'н/д';const a=Math.abs(v);return a>=1e6?'$'+(v/1e6).toFixed(1)+'M':a>=1e3?'$'+(v/1e3).toFixed(a>=1e4?0:1)+'k':'$'+Math.round(v)};
+const pct=p=>p==null?'н/д':(p>0?'+':p<0?'−':'')+Math.abs(p).toFixed(Math.abs(p)>=10?0:1)+'%';
+const cls=v=>v==null?'':v>0?'up':v<0?'dn':'';
+const num=(v,d=0)=>v==null?'н/д':v.toLocaleString('ru-RU',{maximumFractionDigits:d});
+const dnum=(v,d=0)=>v==null?'н/д':(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('ru-RU',{maximumFractionDigits:d});
+const spark=(v,w,h,col)=>{v=(v||[]).filter(x=>x!=null);if(v.length<2)return'<span></span>';const mx=Math.max(...v),mn=Math.min(...v);return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" points="${v.map((y,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((y-mn)/((mx-mn)||1))*(h-4)).toFixed(1)).join(' ')}"/></svg>`};
+const tagHtml=r=>r.sym?`<span class="tag nat">нативный ${esc(r.sym)}</span>`:`<span class="tag cl">ETH/стейблы</span>`;
+const fmtT=s=>s?new Date(s).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+
+function render(D){
+ const now=new Date(D.asof),T=D.targets;
+ $('#meta').textContent=`Обновлено ${fmtT(D.asof)} · DefiLlama на ${fmtT(D.llama_asof)} · GeckoTerminal и Ethereum RPC каждые 30 минут`;
+ const rows=(D.chains||[]).map(r=>({...r,xs:r.t30!=null&&r.px30!=null?+(r.t30-r.px30).toFixed(1):null,tg:T.includes(r.n)}));
+ const best=[...rows].filter(r=>r.s30!=null).sort((a,b)=>b.s30-a.s30)[0];
+ if(best)$('#headline').innerHTML=`Больше всего чистой ликвидности пришло в ${esc(best.n)}: <b>${esc(dusd(best.s30))}</b> стейблов за 30 дней`;
+ $('#cards').innerHTML=T.map(n=>{const r=rows.find(x=>x.n===n);if(!r)return'';return `<div class="cd"><h3>${esc(n.replace(' Chain',''))} ${tagHtml(r)}</h3><div class="big ${cls(r.s30)}">${dusd(r.s30)}</div><div class="sub">стейблы за 30 дней, всего ${usd(r.st)}</div><dl><dt>Стейблы 7д</dt><dd class="${cls(r.s7)}">${dusd(r.s7)}</dd><dt>TVL 30д</dt><dd class="${cls(r.t30)}">${pct(r.t30)}</dd><dt>${r.sym?esc(r.sym):'ETH'} 30д</dt><dd class="${cls(r.px30)}">${pct(r.px30)}</dd><dt>DEX 7д</dt><dd>${usd(r.v7)}</dd></dl>${spark(r.dp,200,34,'var(--skyd)')}<div class="cap">DEX-объём по дням, 30 дней</div></div>`}).join('');
+
+ const al=D.alerts||[];$('#alist').innerHTML=al.length?al.slice(0,20).map(a=>`<div><time>${esc(fmtT(a.t))}${a.tg?' · отправлено в Telegram':''}</time>${a.text.replace(/<(?!\/?b>)[^>]*>/g,'')}</div>`).join(''):'<p class="mu">Пока сигналов нет.</p>';
+
+ let sk='s30',sd=-1,fT=false,fC=false;
+ const drawT=()=>{let rs=rows.filter(r=>(!fT||r.tg)&&(!fC||!r.sym));rs.sort((a,b)=>{const x=a[sk],y=b[sk];if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*sd});const mx=Math.max(1,...rows.map(r=>Math.abs(r.s30||0)));
+ $('#chtab tbody').innerHTML=rs.map(r=>`<tr class="${r.tg?'tg':''}"><td>${esc(r.n)}</td><td>${usd(r.st)}</td><td class="${cls(r.s7)}">${dusd(r.s7)}</td><td class="${cls(r.s30)}">${dusd(r.s30)}<span class="bar" style="width:${Math.round(Math.abs(r.s30||0)/mx*60)}px;background:${(r.s30||0)>=0?'var(--up)':'var(--dn)'}"></span></td><td>${usd(r.tvl)} ${tagHtml(r)}</td><td class="${cls(r.t30)}">${pct(r.t30)}</td><td class="${cls(r.px30)}">${pct(r.px30)}${r.sym?'':' <span class="mu">ETH</span>'}</td><td class="${cls(r.xs)}">${r.xs==null?'н/д':(r.xs>0?'+':'−')+Math.abs(r.xs).toFixed(0)+' п.п.'}</td><td>${usd(r.v7)}</td><td class="${cls(r.v30c)}">${pct(r.v30c)}</td><td class="mu">${esc(r.born||'')}</td></tr>`).join('')};
+ document.querySelectorAll('#chtab th button').forEach(b=>b.onclick=()=>{const kk=b.dataset.k;if(sk===kk)sd=-sd;else{sk=kk;sd=kk==='n'?1:-1}document.querySelectorAll('#chtab th button').forEach(x=>x.textContent=x.textContent.replace(/ [▼▲]$/,''));b.textContent+=sd<0?' ▼':' ▲';drawT()});
+ document.querySelectorAll('#chctl button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(b.dataset.f==='t')fT=on;else fC=on;drawT()});
+ drawT();
+
+ const B=(D.bridges||{}).chains||{};const hd=(D.bridges||{}).history_days||0;
+ $('#brtab tbody').innerHTML=Object.entries(B).sort((a,b)=>(b[1].eth||0)-(a[1].eth||0)).map(([n,b])=>`<tr class="${T.includes(n)?'tg':''}"><td>${esc(n)}${b.shared_with&&b.shared_with.length?' <span class="tag">общий lockbox</span>':''}</td><td>${num(b.eth)} ETH</td><td class="${cls(b.eth_d1)}">${dnum(b.eth_d1)}</td><td class="${cls(b.eth_d7)}">${dnum(b.eth_d7)}</td><td class="${cls(b.eth_d30)}">${dnum(b.eth_d30)}</td><td>${k(b.tokens.USDC)}</td><td>${k(b.tokens.USDT)}</td><td>${num(b.tokens.WBTC,2)}</td><td>${num(b.tokens.cbBTC,2)}</td></tr>`).join('');
+ $('#brnote').textContent=`История копится с первого запуска: сейчас ${hd} дн. Адреса мостов из ${(D.bridges||{}).source||'superchain-registry'}. Robinhood Chain, Starknet, Elysium и Solana пока не подключены: их мосты устроены иначе, адреса добавляются в config.json.`;
+
+ const LP=(D.launchpads||[]).map(p=>{const age=p.first?Math.floor((now-new Date(p.first+'T00:00:00Z'))/864e5):null;let st='ok',sl='стабильно';if(age!=null&&age<=45){st='new';sl='новый · '+age+' дн'}else if(p.c7!=null&&p.c7>=50){st='up';sl='разгон'}else if(p.c7!=null&&p.c7<=-50){st='dn';sl='затухает'}return {...p,age,st,sl,chains:(p.bc||[]).map(x=>x[0])}});
+ let chip='Все';$('#lpctl').innerHTML=['Все',...T].map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===chip}">${esc(c.replace(' Chain',''))}</button>`).join('');
+ const drawL=()=>{const mf=+$('#minf').value,so=$('#lsort').value;let ls=LP.filter(p=>(chip==='Все'?p.f7:((p.bc||[]).find(x=>x[0]===chip)||[0,0])[1])>=mf);ls.sort((a,b)=>so==='age'?(a.age??1e9)-(b.age??1e9):so==='c7'?(b.c7??-1e9)-(a.c7??-1e9):b.f7-a.f7);
+ $('#lplist').innerHTML=ls.length?ls.map(p=>{const nm=/^https?:\/\//.test(p.u)?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.n)}</a>`:esc(p.n);return `<div class="lp"><div><div class="nm">${nm} <span class="st ${p.st}">${esc(p.sl)}</span></div><div class="ch">${esc(p.chains.slice(0,3).map(c=>c.replace(' Chain','')).join(' · '))}${p.first?' · с '+esc(p.first):''}</div></div><div class="fx"><b>${k(p.f7)}</b><div class="ch">за 7 дней · сегодня ${k(p.f1)}</div></div><div class="fx ch2"><b class="${cls(p.c7)}">${p.c7==null?'новый':pct(p.c7)}</b><div class="ch">к пред. неделе</div></div>${spark(p.s,120,32,p.st==='dn'?'var(--dn)':'var(--acc)')}</div>`}).join(''):'<p class="mu">Ничего не прошло порог.</p>'};
+ $('#lpctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;chip=b.dataset.c;$('#lpctl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawL()};
+ $('#minf').onchange=drawL;$('#lsort').onchange=drawL;drawL();
+
+ const G=D.gecko||{};let vc=T.find(t=>G[t])||Object.keys(G)[0];
+ $('#vnctl').innerHTML=Object.keys(G).map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===vc}">${esc(c.replace(' Chain',''))}</button>`).join('');
+ const drawV=()=>{const g=G[vc];if(!g){$('#vnlist').innerHTML='';return}const ds=[...g.dexes].sort((a,b)=>(b.launchpad_like-a.launchpad_like)||(b.liquid-a.liquid)||(b.v24-a.v24)).filter(d=>d.liquid>0||d.new24>0);
+ $('#vnlist').innerHTML=`<p class="note">Просканировано пулов: ${num(g.pools_scanned)}</p>`+(ds.length?ds.map(d=>{const fresh=!d.baseline&&d.first_seen&&(now-new Date(d.first_seen+'T00:00:00Z'))/864e5<=7;return `<div class="venue"><h3>${esc(d.dex)} ${d.launchpad_like?'<span class="st new">похоже на лаунчпад</span>':''} ${fresh?'<span class="st up">впервые замечена '+esc(d.first_seen)+'</span>':''}</h3><div class="row"><span>живых пулов <b>${d.liquid}</b></span><span>новых за 24ч <b>${d.new24}</b> (живых ${d.new24_liquid})</span><span>объём 24ч <b>${k(d.v24)}</b></span><span>покупателей <b>${num(d.buyers)}</b></span></div>${d.top.length?'<ul>'+d.top.map(p=>`<li>${esc(p.name)}: MC ${k(p.mc)}, ликв. ${k(p.liq)}, объём ${k(p.v24)}, покупателей ${p.buyers}, 24ч <span class="${cls(p.ch24)}">${pct(p.ch24)}</span>${p.age_h!=null&&p.age_h<48?' · возраст '+Math.round(p.age_h)+' ч':''}</li>`).join('')+'</ul>':''}</div>`}).join(''):'<p class="mu">Нет активных площадок в выборке.</p>')};
+ $('#vnctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;vc=b.dataset.c;$('#vnctl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawV()};drawV();
+}
+
+const dAt=(s,i)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d};
+const fmtD=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});
+function chart(id,bars,line,opt){const box=$(id),svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+ const draw=()=>{const W=svg.clientWidth||600,H=300,pl=48,pr=52,pt=16,pb=28;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const s0=new Date(line.s+'T00:00:00Z'),off=Math.round((new Date(bars.s+'T00:00:00Z')-s0)/864e5),N=Math.max(line.v.length,off+bars.v.length);
+ const x=i=>pl+(i+.5)*(W-pl-pr)/N,bw=Math.max(1,(W-pl-pr)/N-1),lmin=Math.log10(opt.min),lmax=Math.log10(Math.max(...bars.v)*1.2),y=v=>pt+(H-pt-pb)*(1-(Math.log10(Math.max(v,opt.min))-lmin)/(lmax-lmin));
+ let g='';opt.ticks.forEach(t=>{const yy=y(t);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--mute)">${k(t*1000)}</text>`});
+ bars.v.forEach((v,i)=>{const yy=y(v);g+=`<rect x="${x(i+off)-bw/2}" y="${yy}" width="${bw}" height="${H-pb-yy}" fill="var(--acc)" opacity=".85"/>`});
+ const lm=Math.max(...line.v),ly=v=>pt+(H-pt-pb)*(1-v/lm);g+=`<polyline fill="none" stroke="var(--skyd)" stroke-width="2" points="${line.v.map((v,i)=>x(i).toFixed(1)+','+ly(v).toFixed(1)).join(' ')}"/>`;[0,.5,1].forEach(f=>{g+=`<text x="${W-pr+6}" y="${ly(lm*f)+4}" font-size="11" fill="var(--skyd)">${usd(lm*f)}</text>`});
+ const step=Math.ceil(N/6);for(let i=0;i<N;i+=step)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${fmtD(dAt(line.s,i))}</text>`;
+ g+=`<rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" class="hit"/>`;svg.innerHTML=g;const hit=svg.querySelector('.hit');
+ hit.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-pl)/((r.width-pl-pr)/N));if(i<0||i>=N)return;const bi=i-off;let t=fmtD(dAt(line.s,i));if(bi>=0&&bi<bars.v.length)t+=` · ${opt.bl}: ${k(bars.v[bi]*1000)}`;if(line.v[i]!=null)t+=` · ${opt.ll}: ${usd(line.v[i])}`;tip.textContent=t;tip.style.display='block';tip.style.left=Math.min(Math.max(e.clientX-r.left,90),r.width-90)+'px';tip.style.top=(e.clientY-r.top)+'px'};hit.onpointerleave=()=>tip.style.display='none'};
+ const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
+chart('#c1',CASES.P,CASES.R,{min:1,ticks:[1,10,100,1000,10000],bl:'комиссии Pons V2',ll:'DEX Robinhood'});
+chart('#c2',CASES.M,CASES.E,{min:1,ticks:[1,10,100,1000],bl:'комиссии Montra',ll:'DEX Elysium'});
+
+fetch('data/latest.json?t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render).catch(e=>{const el=$('#err');el.style.display='block';el.textContent='Не удалось загрузить data/latest.json ('+e.message+'). Если это первый запуск, дождись, пока GitHub Actions отработает.'});
+setInterval(()=>fetch('data/latest.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>{}),10*60*1000);
+}
+</script>
+</body>
+</html>

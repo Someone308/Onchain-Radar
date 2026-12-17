@@ -1,0 +1,55 @@
+{
+  "targets": ["Robinhood Chain", "Elysium", "Ink", "Starknet", "Solana"],
+  "gecko_networks": {
+    "Robinhood Chain": "robinhood",
+    "Elysium": "elysium",
+    "Ink": "ink",
+    "Starknet": "starknet-alpha",
+    "Solana": "solana"
+  },
+  "defillama_heavy_every_min": 110,
+  "chain_min_tvl_musd": 5,
+  "launchpad_min_fees30d": 300,
+
+  "gecko": {
+    "new_pool_pages": 3,
+    "top_pool_pages": 2,
+    "sleep_sec": 2.3,
+    "liquid_pool_min_usd": 5000,
+    "liquid_pool_min_buyers24": 10,
+    "launchpad_name_regex": "pump|launch|\\.fun|fun$|-fun|pad|bond|clank|bankr|virtual|pons|zora|flap|four|bags|believe|moon|stonk|etch|inky|dyor|hood|squeeze|frontier|o1-|kickstart|mint-club|fobo|long-xyz|goo-"
+  },
+
+  "bridges": {
+    "eth_rpcs": ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com", "https://cloudflare-eth.com"],
+    "source": "Optimism superchain-registry (github.com/ethereum-optimism/superchain-registry)",
+    "chains": {
+      "Ink":        {"portal": "0x5d66C1782664115999C47c9fA5cd031f495D3e4F", "std_bridge": "0x88FF1e5b602916615391F55854588EFcBB7663f0"},
+      "Unichain":   {"portal": "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2", "std_bridge": "0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA"},
+      "OP Mainnet": {"portal": "0xbEb5Fc579115071764c7423A4f12eDde41f106Ed", "std_bridge": "0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1"},
+      "Soneium":    {"portal": "0x88e529A6ccd302c948689Cd5156C83D4614FAE92", "std_bridge": "0xeb9bf100225c214Efc3E7C651ebbaDcF85177607"},
+      "World Chain":{"portal": "0xd5ec14a83B7d95BE1E2Ac12523e2dEE12Cbeea6C", "std_bridge": "0x470458C91978D2d929704489Ad730DC3E3001113"}
+    },
+    "l1_tokens": {
+      "USDC":  {"address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", "decimals": 6, "kind": "stable"},
+      "USDT":  {"address": "0xdAC17F958D2ee523a2206206994597C13D831ec7", "decimals": 6, "kind": "stable"},
+      "WBTC":  {"address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599", "decimals": 8, "kind": "btc"},
+      "cbBTC": {"address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf", "decimals": 8, "kind": "btc"}
+    }
+  },
+
+  "alerts": {
+    "cooldown_hours": 24,
+    "new_launchpad_max_age_days": 14,
+    "new_launchpad_min_fees24h": 30000,
+    "accel_min_fees7d": 5000,
+    "accel_min_growth_pct": 100,
+    "fade_drop_pct": -50,
+    "fade_vs_peak": 0.25,
+    "fade_min_peak_day": 20000,
+    "stables_inflow_7d_musd": 50,
+    "stables_inflow_7d_pct": 15,
+    "new_venue_min_liquid_pools": 2,
+    "bridge_eth_inflow_1d_pct": 5
+  }
+}
