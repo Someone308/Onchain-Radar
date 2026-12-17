@@ -93,10 +93,10 @@
   "fobo": 8811,
   "starkpad-pools": 695,
   "pons-v3": 94881,
-  "kalos-launch": 2013,
+  "kalos-launch": 2104,
   "comet": 3877
  },
- "last_heavy": "2026-12-17T20:28:38.370351+00:00",
+ "last_heavy": "2026-12-17T23:48:35.795267+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -107,7 +107,8 @@
    "uniswap-v3-robinhood": "2026-12-17",
    "aero-slipstream-robinhood": "2026-12-17",
    "clanker-robinhood": "2026-12-17",
-   "ramses-v3-robinhood": "2026-12-17"
+   "ramses-v3-robinhood": "2026-12-17",
+   "pancakeswap-v3-robinhood": "2026-12-17"
   },
   "Elysium": {
    "montra": "2026-12-17",
@@ -139,7 +140,8 @@
    "raydium-clmm": "2026-12-17",
    "meteora": "2026-12-17",
    "humidifi": "2026-12-17",
-   "manifest": "2026-12-17"
+   "manifest": "2026-12-17",
+   "byreal": "2026-12-17"
   }
  },
  "gt_baseline": {
@@ -197,16 +199,16 @@
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 193495.13,
+    "eth": 193504.33,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 193495.13,
+    "eth": 193504.33,
     "USDC": 19080563.81,
-    "USDT": 198676031.88,
+    "USDT": 198878361.78,
     "WBTC": 470.9,
     "cbBTC": 0.0
    },
@@ -252,7 +254,8 @@
   "lp_fade:boxa-v1": "2026-12-17T20:36:54.981668+00:00",
   "lp_fade:stonkbrokers-safe-launch": "2026-12-17T20:36:54.981668+00:00",
   "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-17T20:36:54.981668+00:00",
-  "lp_hot:Robinhood Chain:long-xyz": "2026-12-17T20:36:54.981668+00:00"
+  "lp_hot:Robinhood Chain:long-xyz": "2026-12-17T20:36:54.981668+00:00",
+  "lp_hot:Solana:pumpswap": "2026-12-17T23:55:36.749747+00:00"
  },
  "alert_log": [
   {
@@ -409,6 +412,12 @@
    "t": "2026-12-17T20:36+00:00",
    "key": "lp_hot:Robinhood Chain:long-xyz",
    "text": "🔥 <b>Robinhood Chain / long-xyz</b>: 3 новых пулов за сутки с ликвидностью и покупателями, объём $23k.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T23:55+00:00",
+   "key": "lp_hot:Solana:pumpswap",
+   "text": "🔥 <b>Solana / pumpswap</b>: 4 новых пулов за сутки с ликвидностью и покупателями, объём $263.5M.",
    "tg": false
   }
  ]
