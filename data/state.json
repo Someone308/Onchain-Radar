@@ -1,0 +1,415 @@
+{
+ "lp_peak": {
+  "pinksale": 124162,
+  "pump.fun": 15455966,
+  "metaplex": 416619,
+  "sunpump": 589240,
+  "flap-sh": 3221343,
+  "four.meme": 4219756,
+  "clanker": 4790738,
+  "flaunch": 871388,
+  "zora-coins": 646017,
+  "launchlab": 2542270,
+  "launch-coin-on-believe": 5580850,
+  "bonk.fun-launchpad": 11603752,
+  "meteora-dynamic-bonding-curve": 6221408,
+  "bags": 4796241,
+  "smithii": 23921,
+  "moonshot-create": 393900,
+  "jupiter-studio": 794853,
+  "graphite-protocol": 232878,
+  "binance-alpha": 1117988,
+  "legion": 89340,
+  "nad.fun-v1": 245204,
+  "cheesepad-launchpad": 14939,
+  "orynth": 145719,
+  "anoncoin": 60524,
+  "liquid-protocol-launchpad": 17916,
+  "easya-kickstart": 83019,
+  "rise.rich": 486663,
+  "alt-fun": 65137,
+  "basedbid": 6612,
+  "stonks": 58505,
+  "sentry": 119874,
+  "noxa-fun": 2334150,
+  "pons-v1": 1562373,
+  "squeeze": 25306,
+  "o1-launchpad": 682568,
+  "sushi-launchpad": 173618,
+  "pons-v2": 11055150,
+  "pools": 266668,
+  "frontier": 153397,
+  "letscash": 141570,
+  "solauncher": 99,
+  "stonkfun": 2646952,
+  "token.select": 17956,
+  "topblast.lol": 18960,
+  "v4.fun": 97349,
+  "ansem.io": 848049,
+  "coinbarrel": 58008,
+  "umia": 71293,
+  "ignix": 34717,
+  "hookers": 16387,
+  "pair": 160945,
+  "rapid-launch": 23376,
+  "basestonk": 120116,
+  "dexlab": 2273,
+  "solonpad": 1397,
+  "peach-launchpad": 42347,
+  "tolly": 64948,
+  "ubi.fun": 8404,
+  "tsunami": 1163,
+  "argus-world": 2330129,
+  "stonkbrokers-safe-launch": 1053442,
+  "genius.fun": 1030875,
+  "lift-v1": 6559,
+  "faze": 103150,
+  "statics-protocol": 67620,
+  "sprout": 10565,
+  "pumper-launchpad": 1343,
+  "feast": 270,
+  "sapling": 180100,
+  "stockereum": 281098,
+  "runup": 24961,
+  "fusi.ng": 13317,
+  "otc": 651826,
+  "ride-launchpad": 6062,
+  "glazecorp-launchpad": 10011,
+  "ascend-launchpad": 188736,
+  "montra": 780567,
+  "elyspump-v1": 4628,
+  "elyspump-v2": 13411,
+  "kleos-launchpad": 17094,
+  "boxa-v1": 67832,
+  "volta": 76687,
+  "escapehub-launchpad": 102,
+  "nyraa": 158,
+  "qhooks": 860,
+  "blast-fun": 1255,
+  "popular": 394,
+  "stoxes.fun": 7881,
+  "fill": 735,
+  "comfy-launchpad": 11902,
+  "fobo": 8811,
+  "starkpad-pools": 695,
+  "pons-v3": 94881,
+  "kalos-launch": 2013,
+  "comet": 3877
+ },
+ "last_heavy": "2026-12-17T20:28:38.370351+00:00",
+ "gt_dex_seen": {
+  "Robinhood Chain": {
+   "uniswap-v4-robinhood": "2026-12-17",
+   "long-xyz": "2026-12-17",
+   "pons-v3": "2026-12-17",
+   "pons-v2": "2026-12-17",
+   "uniswap-v2-robinhood": "2026-12-17",
+   "uniswap-v3-robinhood": "2026-12-17",
+   "aero-slipstream-robinhood": "2026-12-17",
+   "clanker-robinhood": "2026-12-17",
+   "ramses-v3-robinhood": "2026-12-17"
+  },
+  "Elysium": {
+   "montra": "2026-12-17",
+   "uniswap-v4-elysium": "2026-12-17",
+   "aero-slipstream-elysium": "2026-12-17",
+   "ramses-v3-elysium": "2026-12-17",
+   "ramses-dlmm-elysium": "2026-12-17"
+  },
+  "Ink": {
+   "reservoir-v3-ink": "2026-12-17",
+   "uniswap-v4-ink": "2026-12-17",
+   "calamari": "2026-12-17",
+   "aero-slipstream-ink": "2026-12-17",
+   "velodrome-finance-slipstream-ink": "2026-12-17",
+   "inkyswap": "2026-12-17"
+  },
+  "Starknet": {
+   "ekubo": "2026-12-17",
+   "nostra": "2026-12-17",
+   "10kswap-starknet-alpha": "2026-12-17",
+   "jediswap-starknet-alpha": "2026-12-17"
+  },
+  "Solana": {
+   "pump-fun": "2026-12-17",
+   "pumpswap": "2026-12-17",
+   "meteora-damm-v2": "2026-12-17",
+   "meteora-dbc": "2026-12-17",
+   "orca": "2026-12-17",
+   "raydium-clmm": "2026-12-17",
+   "meteora": "2026-12-17",
+   "humidifi": "2026-12-17",
+   "manifest": "2026-12-17"
+  }
+ },
+ "gt_baseline": {
+  "Robinhood Chain": [
+   "uniswap-v4-robinhood",
+   "long-xyz",
+   "pons-v3",
+   "pons-v2",
+   "uniswap-v2-robinhood",
+   "uniswap-v3-robinhood",
+   "aero-slipstream-robinhood",
+   "clanker-robinhood",
+   "ramses-v3-robinhood"
+  ],
+  "Elysium": [
+   "montra",
+   "uniswap-v4-elysium",
+   "aero-slipstream-elysium",
+   "ramses-v3-elysium",
+   "ramses-dlmm-elysium"
+  ],
+  "Ink": [
+   "reservoir-v3-ink",
+   "uniswap-v4-ink",
+   "calamari",
+   "aero-slipstream-ink",
+   "velodrome-finance-slipstream-ink",
+   "inkyswap"
+  ],
+  "Starknet": [
+   "ekubo",
+   "nostra",
+   "10kswap-starknet-alpha",
+   "jediswap-starknet-alpha"
+  ],
+  "Solana": [
+   "pump-fun",
+   "pumpswap",
+   "meteora-damm-v2",
+   "meteora-dbc",
+   "orca",
+   "raydium-clmm",
+   "meteora",
+   "humidifi",
+   "manifest"
+  ]
+ },
+ "bridge_hist": {
+  "2026-12-17": {
+   "Ink": {
+    "eth": 23128.23,
+    "USDC": 0.0,
+    "USDT": 0.0,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "Unichain": {
+    "eth": 193495.13,
+    "USDC": 12.0,
+    "USDT": 52054.75,
+    "WBTC": 9.9,
+    "cbBTC": 0.0
+   },
+   "OP Mainnet": {
+    "eth": 193495.13,
+    "USDC": 19080563.81,
+    "USDT": 198676031.88,
+    "WBTC": 470.9,
+    "cbBTC": 0.0
+   },
+   "Soneium": {
+    "eth": 1920.48,
+    "USDC": 0.0,
+    "USDT": 106910.73,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "World Chain": {
+    "eth": 5411.96,
+    "USDC": 5.0,
+    "USDT": 0.0,
+    "WBTC": 159.83,
+    "cbBTC": 0.0
+   }
+  }
+ },
+ "sent": {
+  "stables:Ethereum": "2026-12-17T20:36:54.981668+00:00",
+  "stables:Base": "2026-12-17T20:36:54.981668+00:00",
+  "stables:BSC": "2026-12-17T20:36:54.981668+00:00",
+  "stables:Ink": "2026-12-17T20:36:54.981668+00:00",
+  "stables:Arc": "2026-12-17T20:36:54.981668+00:00",
+  "stables:Unichain": "2026-12-17T20:36:54.981668+00:00",
+  "lp_accel:pons-v3": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:montra": "2026-12-17T20:36:54.981668+00:00",
+  "lp_accel:clanker": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:ascend-launchpad": "2026-12-17T20:36:54.981668+00:00",
+  "lp_accel:squeeze": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:bonk.fun-launchpad": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:otc": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:graphite-protocol": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:volta": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:statics-protocol": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:sapling": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:frontier": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:letscash": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:coinbarrel": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:easya-kickstart": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:launch-coin-on-believe": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:boxa-v1": "2026-12-17T20:36:54.981668+00:00",
+  "lp_fade:stonkbrokers-safe-launch": "2026-12-17T20:36:54.981668+00:00",
+  "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-17T20:36:54.981668+00:00",
+  "lp_hot:Robinhood Chain:long-xyz": "2026-12-17T20:36:54.981668+00:00"
+ },
+ "alert_log": [
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "stables:Ethereum",
+   "text": "💧 <b>Ethereum</b>: стейблы +$1.73B за 7 дней (+1%). Всего $131.90B. TVL 30д -14.1%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "stables:Base",
+   "text": "💧 <b>Base</b>: стейблы +$214.0M за 7 дней (+4%). Всего $5.08B. TVL 30д -25.5%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "stables:BSC",
+   "text": "💧 <b>BSC</b>: стейблы +$605.6M за 7 дней (+4%). Всего $14.27B. TVL 30д -20.6%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "stables:Ink",
+   "text": "💧 <b>Ink ★</b>: стейблы +$130.4M за 7 дней (+21%). Всего $765.0M. TVL 30д 136.9%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "stables:Arc",
+   "text": "💧 <b>Arc</b>: стейблы +$76.8M за 7 дней (+4%). Всего $2.00B. TVL 30д -5.0%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "stables:Unichain",
+   "text": "💧 <b>Unichain</b>: стейблы +$14.8M за 7 дней (+21%). Всего $84.3M. TVL 30д -20.8%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_accel:pons-v3",
+   "text": "📈 <b>Pons V3</b> (Robinhood Chain): комиссии $341k за 7д, +367% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:montra",
+   "text": "🔻 <b>Montra</b> (Elysium) затухает: -80% н/н, в день ~$36k против пика $781k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_accel:clanker",
+   "text": "📈 <b>clanker</b> (Base, Elysium, Robinhood Chain): комиссии $129k за 7д, +104% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:ascend-launchpad",
+   "text": "🔻 <b>Ascend Launchpad</b> (Elysium) затухает: -72% н/н, в день ~$8k против пика $189k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_accel:squeeze",
+   "text": "📈 <b>Squeeze</b> (Solana, Robinhood Chain): комиссии $6k за 7д, +652% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:bonk.fun-launchpad",
+   "text": "🔻 <b>BONK.fun Launchpad</b> (Solana) затухает: -73% н/н, в день ~$766 против пика $11.6M. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:otc",
+   "text": "🔻 <b>OTC</b> (Solana) затухает: -50% н/н, в день ~$532 против пика $652k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:graphite-protocol",
+   "text": "🔻 <b>Graphite Protocol</b> (Solana) затухает: -73% н/н, в день ~$307 против пика $233k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:volta",
+   "text": "🔻 <b>Volta</b> (Elysium) затухает: -72% н/н, в день ~$286 против пика $77k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:statics-protocol",
+   "text": "🔻 <b>Statics Protocol</b> (Robinhood Chain) затухает: -64% н/н, в день ~$213 против пика $68k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:sapling",
+   "text": "🔻 <b>Sapling</b> (Solana) затухает: -81% н/н, в день ~$80 против пика $180k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:frontier",
+   "text": "🔻 <b>Frontier</b> (Robinhood Chain) затухает: -69% н/н, в день ~$77 против пика $153k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:letscash",
+   "text": "🔻 <b>LetsCash</b> (Robinhood Chain) затухает: -52% н/н, в день ~$23 против пика $142k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:coinbarrel",
+   "text": "🔻 <b>Coinbarrel</b> (Robinhood Chain) затухает: -98% н/н, в день ~$6 против пика $58k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:easya-kickstart",
+   "text": "🔻 <b>EasyA Kickstart</b> (Solana, Robinhood Chain) затухает: -78% н/н, в день ~$5 против пика $83k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:launch-coin-on-believe",
+   "text": "🔻 <b>Launch Coin on Believe</b> (Solana) затухает: -98% н/н, в день ~$5 против пика $5.6M. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:boxa-v1",
+   "text": "🔻 <b>Boxa V1</b> (Elysium) затухает: -88% н/н, в день ~$4 против пика $68k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_fade:stonkbrokers-safe-launch",
+   "text": "🔻 <b>StonkBrokers Safe Launch</b> (Robinhood Chain) затухает: -100% н/н, в день ~$3 против пика $1.1M. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_hot:Robinhood Chain:uniswap-v4-robinhood",
+   "text": "🔥 <b>Robinhood Chain / uniswap-v4-robinhood</b>: 8 новых пулов за сутки с ликвидностью и покупателями, объём $1232.5M.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-17T20:36+00:00",
+   "key": "lp_hot:Robinhood Chain:long-xyz",
+   "text": "🔥 <b>Robinhood Chain / long-xyz</b>: 3 новых пулов за сутки с ликвидностью и покупателями, объём $23k.",
+   "tg": false
+  }
+ ]
+}
