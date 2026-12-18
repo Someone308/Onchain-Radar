@@ -99,7 +99,7 @@
   "sendfun-launchpad": 293,
   "lift-v2": 55922
  },
- "last_heavy": "2026-12-18T05:02:16.837515+00:00",
+ "last_heavy": "2026-12-18T11:08:34.437105+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -145,7 +145,8 @@
    "meteora": "2026-12-17",
    "humidifi": "2026-12-17",
    "manifest": "2026-12-17",
-   "byreal": "2026-12-17"
+   "byreal": "2026-12-17",
+   "raydium-launchlab": "2026-12-18"
   }
  },
  "gt_baseline": {
@@ -240,16 +241,16 @@
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 193537.73,
+    "eth": 193553.92,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 193537.73,
+    "eth": 193553.92,
     "USDC": 19080563.81,
-    "USDT": 199008698.48,
+    "USDT": 200563251.97,
     "WBTC": 470.9,
     "cbBTC": 0.0
    },
@@ -298,7 +299,8 @@
   "lp_hot:Robinhood Chain:long-xyz": "2026-12-17T20:36:54.981668+00:00",
   "lp_hot:Solana:pumpswap": "2026-12-17T23:55:36.749747+00:00",
   "lp_fade:ansem.io": "2026-12-18T05:09:37.919743+00:00",
-  "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00"
+  "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
+  "lp_accel:basestonk": "2026-12-18T11:16:18.588571+00:00"
  },
  "alert_log": [
   {
@@ -473,6 +475,12 @@
    "t": "2026-12-18T05:09+00:00",
    "key": "lp_hot:Robinhood Chain:uniswap-v2-robinhood",
    "text": "🔥 <b>Robinhood Chain / uniswap-v2-robinhood</b>: 3 новых пулов за сутки с ликвидностью и покупателями, объём $120k.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-18T11:16+00:00",
+   "key": "lp_accel:basestonk",
+   "text": "📈 <b>BaseStonk</b> (Base, Robinhood Chain): комиссии $6k за 7д, +141% к прошлой неделе.",
    "tg": false
   }
  ]
