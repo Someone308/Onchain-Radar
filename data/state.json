@@ -94,9 +94,12 @@
   "starkpad-pools": 695,
   "pons-v3": 94881,
   "kalos-launch": 2104,
-  "comet": 3877
+  "comet": 3877,
+  "trends-legacy": 326735,
+  "sendfun-launchpad": 293,
+  "lift-v2": 55922
  },
- "last_heavy": "2026-12-17T23:48:35.795267+00:00",
+ "last_heavy": "2026-12-18T05:02:16.837515+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -115,7 +118,8 @@
    "uniswap-v4-elysium": "2026-12-17",
    "aero-slipstream-elysium": "2026-12-17",
    "ramses-v3-elysium": "2026-12-17",
-   "ramses-dlmm-elysium": "2026-12-17"
+   "ramses-dlmm-elysium": "2026-12-17",
+   "uniswap-v3-elysium": "2026-12-18"
   },
   "Ink": {
    "reservoir-v3-ink": "2026-12-17",
@@ -226,6 +230,43 @@
     "WBTC": 159.83,
     "cbBTC": 0.0
    }
+  },
+  "2026-12-18": {
+   "Ink": {
+    "eth": 23153.47,
+    "USDC": 0.0,
+    "USDT": 0.0,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "Unichain": {
+    "eth": 193537.73,
+    "USDC": 12.0,
+    "USDT": 52054.75,
+    "WBTC": 9.9,
+    "cbBTC": 0.0
+   },
+   "OP Mainnet": {
+    "eth": 193537.73,
+    "USDC": 19080563.81,
+    "USDT": 199008698.48,
+    "WBTC": 470.9,
+    "cbBTC": 0.0
+   },
+   "Soneium": {
+    "eth": 1920.48,
+    "USDC": 0.0,
+    "USDT": 106910.73,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "World Chain": {
+    "eth": 5411.96,
+    "USDC": 5.0,
+    "USDT": 0.0,
+    "WBTC": 159.83,
+    "cbBTC": 0.0
+   }
   }
  },
  "sent": {
@@ -255,7 +296,9 @@
   "lp_fade:stonkbrokers-safe-launch": "2026-12-17T20:36:54.981668+00:00",
   "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-17T20:36:54.981668+00:00",
   "lp_hot:Robinhood Chain:long-xyz": "2026-12-17T20:36:54.981668+00:00",
-  "lp_hot:Solana:pumpswap": "2026-12-17T23:55:36.749747+00:00"
+  "lp_hot:Solana:pumpswap": "2026-12-17T23:55:36.749747+00:00",
+  "lp_fade:ansem.io": "2026-12-18T05:09:37.919743+00:00",
+  "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00"
  },
  "alert_log": [
   {
@@ -418,6 +461,18 @@
    "t": "2026-12-17T23:55+00:00",
    "key": "lp_hot:Solana:pumpswap",
    "text": "🔥 <b>Solana / pumpswap</b>: 4 новых пулов за сутки с ликвидностью и покупателями, объём $263.5M.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-18T05:09+00:00",
+   "key": "lp_fade:ansem.io",
+   "text": "🔻 <b>Ansem.io</b> (Solana) затухает: -87% н/н, в день ~$1 против пика $848k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-18T05:09+00:00",
+   "key": "lp_hot:Robinhood Chain:uniswap-v2-robinhood",
+   "text": "🔥 <b>Robinhood Chain / uniswap-v2-robinhood</b>: 3 новых пулов за сутки с ликвидностью и покупателями, объём $120k.",
    "tg": false
   }
  ]
