@@ -99,7 +99,7 @@
   "sendfun-launchpad": 293,
   "lift-v2": 55922
  },
- "last_heavy": "2026-12-18T11:08:34.437105+00:00",
+ "last_heavy": "2026-12-18T16:53:55.779601+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -234,23 +234,23 @@
   },
   "2026-12-18": {
    "Ink": {
-    "eth": 23153.47,
+    "eth": 23237.09,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 193553.92,
+    "eth": 193624.97,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 193553.92,
+    "eth": 193624.97,
     "USDC": 19080563.81,
-    "USDT": 200563251.97,
+    "USDT": 201254449.89,
     "WBTC": 470.9,
     "cbBTC": 0.0
    },
@@ -300,7 +300,8 @@
   "lp_hot:Solana:pumpswap": "2026-12-17T23:55:36.749747+00:00",
   "lp_fade:ansem.io": "2026-12-18T05:09:37.919743+00:00",
   "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
-  "lp_accel:basestonk": "2026-12-18T11:16:18.588571+00:00"
+  "lp_accel:basestonk": "2026-12-18T11:16:18.588571+00:00",
+  "stables:Solana": "2026-12-18T17:01:06.522303+00:00"
  },
  "alert_log": [
   {
@@ -481,6 +482,12 @@
    "t": "2026-12-18T11:16+00:00",
    "key": "lp_accel:basestonk",
    "text": "📈 <b>BaseStonk</b> (Base, Robinhood Chain): комиссии $6k за 7д, +141% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-18T17:01+00:00",
+   "key": "stables:Solana",
+   "text": "💧 <b>Solana ★</b>: стейблы +$54.9M за 7 дней (+0%). Всего $13.27B. TVL 30д -19.9%.",
    "tg": false
   }
  ]
