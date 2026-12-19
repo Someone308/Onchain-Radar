@@ -100,7 +100,7 @@
   "lift-v2": 55922,
   "lean-launch": 529
  },
- "last_heavy": "2026-12-18T21:03:09.525212+00:00",
+ "last_heavy": "2026-12-19T00:19:56.939086+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -270,6 +270,43 @@
     "WBTC": 159.83,
     "cbBTC": 0.0
    }
+  },
+  "2026-12-19": {
+   "Ink": {
+    "eth": 23237.09,
+    "USDC": 0.0,
+    "USDT": 0.0,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "Unichain": {
+    "eth": 193669.54,
+    "USDC": 12.0,
+    "USDT": 52054.75,
+    "WBTC": 9.9,
+    "cbBTC": 0.0
+   },
+   "OP Mainnet": {
+    "eth": 193669.54,
+    "USDC": 19080563.81,
+    "USDT": 202091148.68,
+    "WBTC": 470.9,
+    "cbBTC": 0.0
+   },
+   "Soneium": {
+    "eth": 1920.48,
+    "USDC": 0.0,
+    "USDT": 106910.73,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "World Chain": {
+    "eth": 5412.06,
+    "USDC": 5.0,
+    "USDT": 0.0,
+    "WBTC": 159.83,
+    "cbBTC": 0.0
+   }
   }
  },
  "sent": {
@@ -298,12 +335,13 @@
   "lp_fade:boxa-v1": "2026-12-18T21:09:54.561603+00:00",
   "lp_fade:stonkbrokers-safe-launch": "2026-12-17T20:36:54.981668+00:00",
   "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-18T21:09:54.561603+00:00",
-  "lp_hot:Robinhood Chain:long-xyz": "2026-12-17T20:36:54.981668+00:00",
+  "lp_hot:Robinhood Chain:long-xyz": "2026-12-19T00:30:35.209784+00:00",
   "lp_hot:Solana:pumpswap": "2026-12-17T23:55:36.749747+00:00",
   "lp_fade:ansem.io": "2026-12-18T05:09:37.919743+00:00",
   "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
   "lp_accel:basestonk": "2026-12-18T11:16:18.588571+00:00",
-  "stables:Solana": "2026-12-18T17:01:06.522303+00:00"
+  "stables:Solana": "2026-12-18T17:01:06.522303+00:00",
+  "venue:Robinhood Chain:metric-robinhood": "2026-12-19T00:30:35.209784+00:00"
  },
  "alert_log": [
   {
@@ -598,6 +636,18 @@
    "t": "2026-12-18T21:09+00:00",
    "key": "lp_hot:Robinhood Chain:uniswap-v4-robinhood",
    "text": "🔥 <b>Robinhood Chain / uniswap-v4-robinhood</b>: 4 новых пулов за сутки с ликвидностью и покупателями, объём $974.3M.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-19T00:30+00:00",
+   "key": "lp_hot:Robinhood Chain:long-xyz",
+   "text": "🔥 <b>Robinhood Chain / long-xyz</b>: 3 новых пулов за сутки с ликвидностью и покупателями, объём $44k.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-19T00:30+00:00",
+   "key": "venue:Robinhood Chain:metric-robinhood",
+   "text": "🆕 <b>Robinhood Chain</b>: новая площадка <b>metric-robinhood</b>, 2 пулов с ликвидностью, объём $6.2M/сутки. WETH / USDG, WETH / USDG",
    "tg": false
   }
  ]
