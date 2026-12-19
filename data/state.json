@@ -100,7 +100,7 @@
   "lift-v2": 55922,
   "lean-launch": 529
  },
- "last_heavy": "2026-12-19T16:55:06.677241+00:00",
+ "last_heavy": "2026-12-19T20:11:49.832697+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -114,7 +114,9 @@
    "ramses-v3-robinhood": "2026-12-17",
    "pancakeswap-v3-robinhood": "2026-12-17",
    "metric-robinhood": "2026-12-18",
-   "uniswap-pools-trade": "2026-12-19"
+   "uniswap-pools-trade": "2026-12-19",
+   "pons-v2-dex": "2026-12-19",
+   "virtuals-robinhood": "2026-12-19"
   },
   "Elysium": {
    "montra": "2026-12-17",
@@ -278,23 +280,23 @@
   },
   "2026-12-19": {
    "Ink": {
-    "eth": 23262.68,
+    "eth": 23265.5,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 195764.33,
+    "eth": 195782.51,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 195764.33,
+    "eth": 195782.51,
     "USDC": 19080563.81,
-    "USDT": 204449766.62,
+    "USDT": 204533493.49,
     "WBTC": 470.9,
     "cbBTC": 0.0
    },
