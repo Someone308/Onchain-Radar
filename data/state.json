@@ -100,7 +100,7 @@
   "lift-v2": 55922,
   "lean-launch": 529
  },
- "last_heavy": "2026-12-19T11:51:19.529036+00:00",
+ "last_heavy": "2026-12-19T16:55:06.677241+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -150,7 +150,10 @@
    "manifest": "2026-12-17",
    "byreal": "2026-12-17",
    "raydium-launchlab": "2026-12-18",
-   "raydium": "2026-12-19"
+   "raydium": "2026-12-19",
+   "stonkfun": "2026-12-19",
+   "bags-fm": "2026-12-19",
+   "letsbonk-fun": "2026-12-19"
   }
  },
  "gt_baseline": {
@@ -275,23 +278,23 @@
   },
   "2026-12-19": {
    "Ink": {
-    "eth": 23262.67,
+    "eth": 23262.68,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 195745.77,
+    "eth": 195764.33,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 195745.77,
+    "eth": 195764.33,
     "USDC": 19080563.81,
-    "USDT": 203591666.73,
+    "USDT": 204449766.62,
     "WBTC": 470.9,
     "cbBTC": 0.0
    },
