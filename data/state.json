@@ -100,7 +100,7 @@
   "lift-v2": 55922,
   "lean-launch": 529
  },
- "last_heavy": "2026-12-19T05:39:58.436595+00:00",
+ "last_heavy": "2026-12-19T11:51:19.529036+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -275,23 +275,23 @@
   },
   "2026-12-19": {
    "Ink": {
-    "eth": 23237.09,
+    "eth": 23262.67,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 193707.45,
+    "eth": 195745.77,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 193707.45,
+    "eth": 195745.77,
     "USDC": 19080563.81,
-    "USDT": 203244937.06,
+    "USDT": 203591666.73,
     "WBTC": 470.9,
     "cbBTC": 0.0
    },
@@ -341,7 +341,7 @@
   "lp_hot:Solana:pumpswap": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:ansem.io": "2026-12-19T05:47:23.577749+00:00",
   "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
-  "lp_accel:basestonk": "2026-12-18T11:16:18.588571+00:00",
+  "lp_accel:basestonk": "2026-12-19T11:58:19.426548+00:00",
   "stables:Solana": "2026-12-18T17:01:06.522303+00:00",
   "venue:Robinhood Chain:metric-robinhood": "2026-12-19T00:30:35.209784+00:00",
   "stables:Sui": "2026-12-19T05:47:23.577749+00:00",
@@ -683,6 +683,12 @@
    "t": "2026-12-19T05:47+00:00",
    "key": "lp_hot:Solana:pumpswap",
    "text": "🔥 <b>Solana / pumpswap</b>: 7 новых пулов за сутки с ликвидностью и покупателями, объём $391.3M.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-19T11:58+00:00",
+   "key": "lp_accel:basestonk",
+   "text": "📈 <b>BaseStonk</b> (Base, Robinhood Chain): комиссии $7k за 7д, +167% к прошлой неделе.",
    "tg": false
   }
  ]
