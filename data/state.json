@@ -98,9 +98,10 @@
   "trends-legacy": 326735,
   "sendfun-launchpad": 293,
   "lift-v2": 55922,
-  "lean-launch": 529
+  "lean-launch": 529,
+  "j-tools": 283
  },
- "last_heavy": "2026-12-20T02:16:33.385289+00:00",
+ "last_heavy": "2026-12-20T08:41:15.368794+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -116,7 +117,8 @@
    "metric-robinhood": "2026-12-18",
    "uniswap-pools-trade": "2026-12-19",
    "pons-v2-dex": "2026-12-19",
-   "virtuals-robinhood": "2026-12-19"
+   "virtuals-robinhood": "2026-12-19",
+   "up-v3": "2026-12-20"
   },
   "Elysium": {
    "montra": "2026-12-17",
@@ -317,23 +319,23 @@
   },
   "2026-12-20": {
    "Ink": {
-    "eth": 23271.08,
+    "eth": 23314.48,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 195796.94,
+    "eth": 195849.51,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 195796.94,
+    "eth": 195849.51,
     "USDC": 19080563.81,
-    "USDT": 205438315.88,
+    "USDT": 206652532.76,
     "WBTC": 470.9,
     "cbBTC": 0.0
    },
@@ -345,10 +347,10 @@
     "cbBTC": 0.0
    },
    "World Chain": {
-    "eth": 5414.58,
+    "eth": 5418.74,
     "USDC": 5.0,
     "USDT": 0.0,
-    "WBTC": 159.83,
+    "WBTC": 159.72,
     "cbBTC": 0.0
    }
   }
@@ -381,37 +383,19 @@
   "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-19T23:33:09.414236+00:00",
   "lp_hot:Robinhood Chain:long-xyz": "2026-12-19T00:30:35.209784+00:00",
   "lp_hot:Solana:pumpswap": "2026-12-19T05:47:23.577749+00:00",
-  "lp_fade:ansem.io": "2026-12-19T05:47:23.577749+00:00",
+  "lp_fade:ansem.io": "2026-12-20T08:49:21.406574+00:00",
   "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
   "lp_accel:basestonk": "2026-12-19T11:58:19.426548+00:00",
   "stables:Solana": "2026-12-18T17:01:06.522303+00:00",
   "venue:Robinhood Chain:metric-robinhood": "2026-12-19T00:30:35.209784+00:00",
-  "stables:Sui": "2026-12-19T05:47:23.577749+00:00",
+  "stables:Sui": "2026-12-20T08:49:21.406574+00:00",
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
-  "lp_fade:jupiter-studio": "2026-12-19T05:47:23.577749+00:00",
+  "lp_fade:jupiter-studio": "2026-12-20T08:49:21.406574+00:00",
   "lp_accel:bags": "2026-12-20T02:23:17.856559+00:00",
   "lp_accel:otc": "2026-12-20T02:23:17.856559+00:00",
   "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-20T02:23:17.856559+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-17T20:36+00:00",
-   "key": "lp_fade:sapling",
-   "text": "🔻 <b>Sapling</b> (Solana) затухает: -81% н/н, в день ~$80 против пика $180k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-17T20:36+00:00",
-   "key": "lp_fade:frontier",
-   "text": "🔻 <b>Frontier</b> (Robinhood Chain) затухает: -69% н/н, в день ~$77 против пика $153k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-17T20:36+00:00",
-   "key": "lp_fade:letscash",
-   "text": "🔻 <b>LetsCash</b> (Robinhood Chain) затухает: -52% н/н, в день ~$23 против пика $142k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
   {
    "t": "2026-12-17T20:36+00:00",
    "key": "lp_fade:coinbarrel",
@@ -752,6 +736,24 @@
    "t": "2026-12-20T02:23+00:00",
    "key": "lp_hot:Robinhood Chain:uniswap-v3-robinhood",
    "text": "🔥 <b>Robinhood Chain / uniswap-v3-robinhood</b>: 4 новых пулов за сутки с ликвидностью и покупателями, объём $47.5M.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-20T08:49+00:00",
+   "key": "stables:Sui",
+   "text": "💧 <b>Sui</b>: стейблы +$57.1M за 7 дней (+11%). Всего $583.9M. TVL 30д 2.9%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-20T08:49+00:00",
+   "key": "lp_fade:jupiter-studio",
+   "text": "🔻 <b>Jupiter Studio</b> (Solana) затухает: -51% н/н, в день ~$69 против пика $795k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-20T08:49+00:00",
+   "key": "lp_fade:ansem.io",
+   "text": "🔻 <b>Ansem.io</b> (Solana) затухает: -91% н/н, в день ~$1 против пика $848k. Edge выдыхается, ищи следующую площадку.",
    "tg": false
   }
  ]
