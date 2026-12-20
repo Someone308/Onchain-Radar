@@ -100,7 +100,7 @@
   "lift-v2": 55922,
   "lean-launch": 529
  },
- "last_heavy": "2026-12-19T23:24:12.575740+00:00",
+ "last_heavy": "2026-12-20T02:16:33.385289+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -314,6 +314,43 @@
     "WBTC": 159.83,
     "cbBTC": 0.0
    }
+  },
+  "2026-12-20": {
+   "Ink": {
+    "eth": 23271.08,
+    "USDC": 0.0,
+    "USDT": 0.0,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "Unichain": {
+    "eth": 195796.94,
+    "USDC": 12.0,
+    "USDT": 52054.75,
+    "WBTC": 9.9,
+    "cbBTC": 0.0
+   },
+   "OP Mainnet": {
+    "eth": 195796.94,
+    "USDC": 19080563.81,
+    "USDT": 205438315.88,
+    "WBTC": 470.9,
+    "cbBTC": 0.0
+   },
+   "Soneium": {
+    "eth": 1920.48,
+    "USDC": 0.0,
+    "USDT": 106910.73,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "World Chain": {
+    "eth": 5414.58,
+    "USDC": 5.0,
+    "USDT": 0.0,
+    "WBTC": 159.83,
+    "cbBTC": 0.0
+   }
   }
  },
  "sent": {
@@ -351,27 +388,12 @@
   "venue:Robinhood Chain:metric-robinhood": "2026-12-19T00:30:35.209784+00:00",
   "stables:Sui": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
-  "lp_fade:jupiter-studio": "2026-12-19T05:47:23.577749+00:00"
+  "lp_fade:jupiter-studio": "2026-12-19T05:47:23.577749+00:00",
+  "lp_accel:bags": "2026-12-20T02:23:17.856559+00:00",
+  "lp_accel:otc": "2026-12-20T02:23:17.856559+00:00",
+  "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-20T02:23:17.856559+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-17T20:36+00:00",
-   "key": "lp_fade:graphite-protocol",
-   "text": "🔻 <b>Graphite Protocol</b> (Solana) затухает: -73% н/н, в день ~$307 против пика $233k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-17T20:36+00:00",
-   "key": "lp_fade:volta",
-   "text": "🔻 <b>Volta</b> (Elysium) затухает: -72% н/н, в день ~$286 против пика $77k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-17T20:36+00:00",
-   "key": "lp_fade:statics-protocol",
-   "text": "🔻 <b>Statics Protocol</b> (Robinhood Chain) затухает: -64% н/н, в день ~$213 против пика $68k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
   {
    "t": "2026-12-17T20:36+00:00",
    "key": "lp_fade:sapling",
@@ -712,6 +734,24 @@
    "t": "2026-12-19T23:33+00:00",
    "key": "lp_hot:Robinhood Chain:uniswap-v4-robinhood",
    "text": "🔥 <b>Robinhood Chain / uniswap-v4-robinhood</b>: 7 новых пулов за сутки с ликвидностью и покупателями, объём $43.9M.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-20T02:23+00:00",
+   "key": "lp_accel:bags",
+   "text": "📈 <b>Bags</b> (Solana, Robinhood Chain): комиссии $98k за 7д, +120% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-20T02:23+00:00",
+   "key": "lp_accel:otc",
+   "text": "📈 <b>OTC</b> (Solana): комиссии $11k за 7д, +157% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-20T02:23+00:00",
+   "key": "lp_hot:Robinhood Chain:uniswap-v3-robinhood",
+   "text": "🔥 <b>Robinhood Chain / uniswap-v3-robinhood</b>: 4 новых пулов за сутки с ликвидностью и покупателями, объём $47.5M.",
    "tg": false
   }
  ]
