@@ -104,7 +104,7 @@
   "realize": 431,
   "rainbow-token-launchpad": 8955
  },
- "last_heavy": "2026-12-22T15:46:45.892611+00:00",
+ "last_heavy": "2026-12-22T21:23:33.321363+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -397,28 +397,28 @@
   },
   "2026-12-22": {
    "Ink": {
-    "eth": 23284.5,
+    "eth": 23296.97,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 196376.7,
+    "eth": 196444.61,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 196376.7,
+    "eth": 196444.61,
     "USDC": 19080502.34,
-    "USDT": 211764445.34,
+    "USDT": 212723235.27,
     "WBTC": 466.73,
     "cbBTC": 0.0
    },
    "Soneium": {
-    "eth": 1915.39,
+    "eth": 1915.54,
     "USDC": 0.0,
     "USDT": 106910.73,
     "WBTC": 0.0,
@@ -459,8 +459,8 @@
   "lp_fade:boxa-v1": "2026-12-18T21:09:54.561603+00:00",
   "lp_fade:stonkbrokers-safe-launch": "2026-12-17T20:36:54.981668+00:00",
   "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-22T08:02:14.819010+00:00",
-  "lp_hot:Robinhood Chain:long-xyz": "2026-12-21T02:05:34.709243+00:00",
-  "lp_hot:Solana:pumpswap": "2026-12-21T18:59:19.740128+00:00",
+  "lp_hot:Robinhood Chain:long-xyz": "2026-12-22T21:33:22.561774+00:00",
+  "lp_hot:Solana:pumpswap": "2026-12-22T21:33:22.561774+00:00",
   "lp_fade:ansem.io": "2026-12-22T15:53:35.132015+00:00",
   "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
   "lp_accel:basestonk": "2026-12-19T11:58:19.426548+00:00",
@@ -481,18 +481,6 @@
   "lp_accel:hololaunch": "2026-12-22T01:25:10.620796+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-19T23:33+00:00",
-   "key": "lp_accel:clanker",
-   "text": "📈 <b>clanker</b> (Base, Elysium, Robinhood Chain): комиссии $167k за 7д, +177% к прошлой неделе.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-19T23:33+00:00",
-   "key": "lp_fade:ascend-launchpad",
-   "text": "🔻 <b>Ascend Launchpad</b> (Elysium) затухает: -69% н/н, в день ~$6k против пика $189k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
   {
    "t": "2026-12-19T23:33+00:00",
    "key": "lp_accel:squeeze",
@@ -839,6 +827,18 @@
    "t": "2026-12-22T15:53+00:00",
    "key": "lp_fade:ansem.io",
    "text": "🔻 <b>Ansem.io</b> (Solana) затухает: -81% н/н, в день ~$1 против пика $848k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-22T21:33+00:00",
+   "key": "lp_hot:Robinhood Chain:long-xyz",
+   "text": "🔥 <b>Robinhood Chain / long-xyz</b>: 12 новых пулов за сутки с ликвидностью и покупателями, объём $246k.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-22T21:33+00:00",
+   "key": "lp_hot:Solana:pumpswap",
+   "text": "🔥 <b>Solana / pumpswap</b>: 9 новых пулов за сутки с ликвидностью и покупателями, объём $545.2M.",
    "tg": false
   }
  ]
