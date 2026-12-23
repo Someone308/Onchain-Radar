@@ -83,7 +83,7 @@
   "boxa-v1": 67832,
   "volta": 76687,
   "escapehub-launchpad": 102,
-  "nyraa": 158,
+  "nyraa": 238,
   "qhooks": 860,
   "blast-fun": 1255,
   "popular": 394,
@@ -104,7 +104,7 @@
   "realize": 431,
   "rainbow-token-launchpad": 8955
  },
- "last_heavy": "2026-12-23T16:28:54.355079+00:00",
+ "last_heavy": "2026-12-23T21:29:20.487165+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -435,35 +435,35 @@
   },
   "2026-12-23": {
    "Ink": {
-    "eth": 23322.77,
+    "eth": 23326.78,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 223387.68,
+    "eth": 223418.76,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 223387.68,
+    "eth": 223418.76,
     "USDC": 19064190.01,
-    "USDT": 215216242.3,
+    "USDT": 215962256.15,
     "WBTC": 465.66,
     "cbBTC": 0.0
    },
    "Soneium": {
-    "eth": 1904.4,
+    "eth": 1902.53,
     "USDC": 0.0,
     "USDT": 106910.73,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "World Chain": {
-    "eth": 4533.1,
+    "eth": 4531.46,
     "USDC": 5.0,
     "USDT": 0.0,
     "WBTC": 155.63,
@@ -498,13 +498,13 @@
   "lp_fade:stonkbrokers-safe-launch": "2026-12-17T20:36:54.981668+00:00",
   "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-23T08:46:34.485840+00:00",
   "lp_hot:Robinhood Chain:long-xyz": "2026-12-22T21:33:22.561774+00:00",
-  "lp_hot:Solana:pumpswap": "2026-12-22T21:33:22.561774+00:00",
+  "lp_hot:Solana:pumpswap": "2026-12-23T21:38:04.212783+00:00",
   "lp_fade:ansem.io": "2026-12-23T16:38:38.724610+00:00",
   "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
   "lp_accel:basestonk": "2026-12-19T11:58:19.426548+00:00",
   "stables:Solana": "2026-12-18T17:01:06.522303+00:00",
   "venue:Robinhood Chain:metric-robinhood": "2026-12-19T00:30:35.209784+00:00",
-  "stables:Sui": "2026-12-21T08:52:09.925583+00:00",
+  "stables:Sui": "2026-12-23T21:38:04.212783+00:00",
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:jupiter-studio": "2026-12-22T15:53:35.132015+00:00",
   "lp_accel:bags": "2026-12-22T15:53:35.132015+00:00",
@@ -526,18 +526,6 @@
   "stables:Pharos": "2026-12-23T16:38:38.724610+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-21T02:05+00:00",
-   "key": "lp_fade:pons-v1",
-   "text": "🔻 <b>Pons V1</b> (Robinhood Chain) затухает: -51% н/н, в день ~$4k против пика $1.6M. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-21T02:05+00:00",
-   "key": "lp_fade:ascend-launchpad",
-   "text": "🔻 <b>Ascend Launchpad</b> (Elysium) затухает: -79% н/н, в день ~$3k против пика $189k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
   {
    "t": "2026-12-21T02:05+00:00",
    "key": "lp_accel:bonk.fun-launchpad",
@@ -884,6 +872,18 @@
    "t": "2026-12-23T16:38+00:00",
    "key": "lp_fade:ansem.io",
    "text": "🔻 <b>Ansem.io</b> (Solana) затухает: -78% н/н, в день ~$1 против пика $848k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-23T21:38+00:00",
+   "key": "stables:Sui",
+   "text": "💧 <b>Sui</b>: стейблы +$53.4M за 7 дней (+10%). Всего $587.1M. TVL 30д 1.5%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-23T21:38+00:00",
+   "key": "lp_hot:Solana:pumpswap",
+   "text": "🔥 <b>Solana / pumpswap</b>: 6 новых пулов за сутки с ликвидностью и покупателями, объём $399.4M.",
    "tg": false
   }
  ]
