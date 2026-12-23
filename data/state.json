@@ -58,7 +58,7 @@
   "peach-launchpad": 42347,
   "tolly": 64948,
   "ubi.fun": 8404,
-  "tsunami": 1163,
+  "tsunami": 1799,
   "argus-world": 2330129,
   "stonkbrokers-safe-launch": 1053442,
   "genius.fun": 1030875,
@@ -104,7 +104,7 @@
   "realize": 431,
   "rainbow-token-launchpad": 8955
  },
- "last_heavy": "2026-12-23T08:40:03.435135+00:00",
+ "last_heavy": "2026-12-23T16:28:54.355079+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -161,7 +161,8 @@
    "raydium": "2026-12-19",
    "stonkfun": "2026-12-19",
    "bags-fm": "2026-12-19",
-   "letsbonk-fun": "2026-12-19"
+   "letsbonk-fun": "2026-12-19",
+   "meteora-dlmm-pro": "2026-12-23"
   }
  },
  "gt_baseline": {
@@ -434,28 +435,28 @@
   },
   "2026-12-23": {
    "Ink": {
-    "eth": 23303.93,
+    "eth": 23322.77,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 222176.96,
+    "eth": 223387.68,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 222176.96,
+    "eth": 223387.68,
     "USDC": 19064190.01,
-    "USDT": 214266448.85,
+    "USDT": 215216242.3,
     "WBTC": 465.66,
     "cbBTC": 0.0
    },
    "Soneium": {
-    "eth": 1909.98,
+    "eth": 1904.4,
     "USDC": 0.0,
     "USDT": 106910.73,
     "WBTC": 0.0,
@@ -498,7 +499,7 @@
   "lp_hot:Robinhood Chain:uniswap-v4-robinhood": "2026-12-23T08:46:34.485840+00:00",
   "lp_hot:Robinhood Chain:long-xyz": "2026-12-22T21:33:22.561774+00:00",
   "lp_hot:Solana:pumpswap": "2026-12-22T21:33:22.561774+00:00",
-  "lp_fade:ansem.io": "2026-12-22T15:53:35.132015+00:00",
+  "lp_fade:ansem.io": "2026-12-23T16:38:38.724610+00:00",
   "lp_hot:Robinhood Chain:uniswap-v2-robinhood": "2026-12-18T05:09:37.919743+00:00",
   "lp_accel:basestonk": "2026-12-19T11:58:19.426548+00:00",
   "stables:Solana": "2026-12-18T17:01:06.522303+00:00",
@@ -507,7 +508,7 @@
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:jupiter-studio": "2026-12-22T15:53:35.132015+00:00",
   "lp_accel:bags": "2026-12-22T15:53:35.132015+00:00",
-  "lp_accel:otc": "2026-12-22T15:53:35.132015+00:00",
+  "lp_accel:otc": "2026-12-23T16:38:38.724610+00:00",
   "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-23T01:48:23.378487+00:00",
   "lp_hot:Robinhood Chain:pons-v3": "2026-12-20T15:18:05.831484+00:00",
   "lp_fade:pons-v1": "2026-12-23T01:48:23.378487+00:00",
@@ -520,33 +521,11 @@
   "lp_accel:sapling": "2026-12-23T01:48:23.378487+00:00",
   "lp_fade:basestonk": "2026-12-23T01:48:23.378487+00:00",
   "lp_fade:squeeze": "2026-12-23T01:48:23.378487+00:00",
-  "lp_fade:v4.fun": "2026-12-23T01:48:23.378487+00:00"
+  "lp_fade:v4.fun": "2026-12-23T01:48:23.378487+00:00",
+  "stables:Avalanche": "2026-12-23T16:38:38.724610+00:00",
+  "stables:Pharos": "2026-12-23T16:38:38.724610+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-21T02:05+00:00",
-   "key": "stables:Arc",
-   "text": "💧 <b>Arc</b>: стейблы +$110.6M за 7 дней (+6%). Всего $2.04B. TVL 30д -2.9%.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-21T02:05+00:00",
-   "key": "lp_accel:pons-v3",
-   "text": "📈 <b>Pons V3</b> (Robinhood Chain): комиссии $452k за 7д, +174% к прошлой неделе.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-21T02:05+00:00",
-   "key": "lp_fade:montra",
-   "text": "🔻 <b>Montra</b> (Elysium) затухает: -54% н/н, в день ~$43k против пика $781k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-21T02:05+00:00",
-   "key": "lp_accel:clanker",
-   "text": "📈 <b>clanker</b> (Base, Elysium, Robinhood Chain): комиссии $172k за 7д, +188% к прошлой неделе.",
-   "tg": false
-  },
   {
    "t": "2026-12-21T02:05+00:00",
    "key": "lp_fade:pons-v1",
@@ -881,6 +860,30 @@
    "t": "2026-12-23T08:46+00:00",
    "key": "lp_hot:Robinhood Chain:uniswap-v4-robinhood",
    "text": "🔥 <b>Robinhood Chain / uniswap-v4-robinhood</b>: 6 новых пулов за сутки с ликвидностью и покупателями, объём $1115.4M.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-23T16:38+00:00",
+   "key": "stables:Avalanche",
+   "text": "💧 <b>Avalanche</b>: стейблы +$64.2M за 7 дней (+6%). Всего $1.11B. TVL 30д -5.3%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-23T16:38+00:00",
+   "key": "stables:Pharos",
+   "text": "💧 <b>Pharos</b>: стейблы +$12.5M за 7 дней (+130%). Всего $22.0M. TVL 30д 49.9%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-23T16:38+00:00",
+   "key": "lp_accel:otc",
+   "text": "📈 <b>OTC</b> (Solana): комиссии $21k за 7д, +457% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-23T16:38+00:00",
+   "key": "lp_fade:ansem.io",
+   "text": "🔻 <b>Ansem.io</b> (Solana) затухает: -78% н/н, в день ~$1 против пика $848k. Edge выдыхается, ищи следующую площадку.",
    "tg": false
   }
  ]
