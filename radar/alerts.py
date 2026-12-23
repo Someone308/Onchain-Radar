@@ -53,7 +53,7 @@ def rules(data, state, cfg):
         peak = p.get("peak") or 0
         cur_day = p["f7"] / 7
         if (on_t and peak >= A["fade_min_peak_day"] and (p.get("c7") or 0) <= A["fade_drop_pct"]
-                and cur_day <= peak * A["fade_vs_peak"]):
+                and cur_day <= peak * A["fade_vs_peak"] and p["f7"] >= A["fade_min_fees7d"]):
             out.append((f"lp_fade:{p['slug']}",
                         f"🔻 <b>{html.escape(p['n'])}</b> ({html.escape(where)}) затухает: {p['c7']}% н/н, "
                         f"в день ~{_k(cur_day)} против пика {_k(peak)}. Edge выдыхается, ищи следующую площадку."))
