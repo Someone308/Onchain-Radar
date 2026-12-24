@@ -83,7 +83,7 @@
   "boxa-v1": 67832,
   "volta": 76687,
   "escapehub-launchpad": 102,
-  "nyraa": 238,
+  "nyraa": 242,
   "qhooks": 860,
   "blast-fun": 1255,
   "popular": 394,
@@ -104,7 +104,7 @@
   "realize": 431,
   "rainbow-token-launchpad": 8955
  },
- "last_heavy": "2026-12-24T08:41:33.419713+00:00",
+ "last_heavy": "2026-12-24T16:21:08.397100+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -472,28 +472,28 @@
   },
   "2026-12-24": {
    "Ink": {
-    "eth": 23392.69,
+    "eth": 23435.0,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 223442.67,
+    "eth": 223479.34,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 223442.67,
+    "eth": 223479.34,
     "USDC": 19032197.85,
-    "USDT": 216686324.8,
+    "USDT": 217179177.72,
     "WBTC": 465.24,
     "cbBTC": 0.0
    },
    "Soneium": {
-    "eth": 1902.53,
+    "eth": 1896.01,
     "USDC": 0.0,
     "USDT": 106910.73,
     "WBTC": 0.0,
