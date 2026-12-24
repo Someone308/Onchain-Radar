@@ -104,7 +104,7 @@
   "realize": 431,
   "rainbow-token-launchpad": 8955
  },
- "last_heavy": "2026-12-24T16:21:08.397100+00:00",
+ "last_heavy": "2026-12-24T21:26:20.824867+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -472,23 +472,23 @@
   },
   "2026-12-24": {
    "Ink": {
-    "eth": 23435.0,
+    "eth": 23466.55,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 223479.34,
+    "eth": 223542.76,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 223479.34,
+    "eth": 223542.76,
     "USDC": 19032197.85,
-    "USDT": 217179177.72,
+    "USDT": 217530560.09,
     "WBTC": 465.24,
     "cbBTC": 0.0
    },
@@ -500,7 +500,7 @@
     "cbBTC": 0.0
    },
    "World Chain": {
-    "eth": 4534.38,
+    "eth": 4534.48,
     "USDC": 5.0,
     "USDT": 0.0,
     "WBTC": 155.63,
@@ -545,7 +545,7 @@
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:jupiter-studio": "2026-12-22T15:53:35.132015+00:00",
   "lp_accel:bags": "2026-12-22T15:53:35.132015+00:00",
-  "lp_accel:otc": "2026-12-23T16:38:38.724610+00:00",
+  "lp_accel:otc": "2026-12-24T21:35:20.280781+00:00",
   "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-23T01:48:23.378487+00:00",
   "lp_hot:Robinhood Chain:pons-v3": "2026-12-20T15:18:05.831484+00:00",
   "lp_fade:pons-v1": "2026-12-23T01:48:23.378487+00:00",
@@ -560,23 +560,11 @@
   "lp_fade:squeeze": "2026-12-23T01:48:23.378487+00:00",
   "lp_fade:v4.fun": "2026-12-23T01:48:23.378487+00:00",
   "stables:Avalanche": "2026-12-23T16:38:38.724610+00:00",
-  "stables:Pharos": "2026-12-23T16:38:38.724610+00:00",
+  "stables:Pharos": "2026-12-24T21:35:20.280781+00:00",
   "stables:Algorand": "2026-12-24T01:54:11.097215+00:00",
   "stables:Anubis": "2026-12-24T08:48:54.407446+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-21T18:59+00:00",
-   "key": "stables:Stellar",
-   "text": "💧 <b>Stellar</b>: стейблы +$133.8M за 7 дней (+25%). Всего $670.1M. TVL 30д -6.0%.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-21T18:59+00:00",
-   "key": "lp_hot:Solana:pumpswap",
-   "text": "🔥 <b>Solana / pumpswap</b>: 5 новых пулов за сутки с ликвидностью и покупателями, объём $673.0M.",
-   "tg": false
-  },
   {
    "t": "2026-12-22T01:25+00:00",
    "key": "stables:Provenance",
@@ -923,6 +911,18 @@
    "t": "2026-12-24T08:48+00:00",
    "key": "lp_accel:graphite-protocol",
    "text": "📈 <b>Graphite Protocol</b> (Solana): комиссии $7k за 7д, +238% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-24T21:35+00:00",
+   "key": "stables:Pharos",
+   "text": "💧 <b>Pharos</b>: стейблы +$7.6M за 7 дней (+79%). Всего $17.4M. TVL 30д -3.1%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-24T21:35+00:00",
+   "key": "lp_accel:otc",
+   "text": "📈 <b>OTC</b> (Solana): комиссии $26k за 7д, +594% к прошлой неделе.",
    "tg": false
   }
  ]
