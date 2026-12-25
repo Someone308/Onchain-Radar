@@ -106,7 +106,7 @@
   "octopad-launchpad": 709,
   "printr": 73145
  },
- "last_heavy": "2026-12-25T16:27:35.199702+00:00",
+ "last_heavy": "2026-12-25T21:30:31.909806+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -166,7 +166,8 @@
    "stonkfun": "2026-12-19",
    "bags-fm": "2026-12-19",
    "letsbonk-fun": "2026-12-19",
-   "meteora-dlmm-pro": "2026-12-23"
+   "meteora-dlmm-pro": "2026-12-23",
+   "fluxbeam": "2026-12-25"
   }
  },
  "gt_baseline": {
@@ -513,35 +514,35 @@
   },
   "2026-12-25": {
    "Ink": {
-    "eth": 23507.48,
+    "eth": 23394.02,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 221299.65,
+    "eth": 220886.83,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 221299.65,
+    "eth": 220886.83,
     "USDC": 18860306.96,
-    "USDT": 203771117.89,
+    "USDT": 203942214.22,
     "WBTC": 465.24,
     "cbBTC": 0.0
    },
    "Soneium": {
-    "eth": 1896.01,
+    "eth": 1841.74,
     "USDC": 0.0,
     "USDT": 106910.73,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "World Chain": {
-    "eth": 4534.49,
+    "eth": 4538.6,
     "USDC": 5.0,
     "USDT": 0.0,
     "WBTC": 155.77,
@@ -586,7 +587,7 @@
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:jupiter-studio": "2026-12-22T15:53:35.132015+00:00",
   "lp_accel:bags": "2026-12-22T15:53:35.132015+00:00",
-  "lp_accel:otc": "2026-12-24T21:35:20.280781+00:00",
+  "lp_accel:otc": "2026-12-25T21:37:33.484747+00:00",
   "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-23T01:48:23.378487+00:00",
   "lp_hot:Robinhood Chain:pons-v3": "2026-12-20T15:18:05.831484+00:00",
   "lp_fade:pons-v1": "2026-12-23T01:48:23.378487+00:00",
@@ -601,7 +602,7 @@
   "lp_fade:squeeze": "2026-12-23T01:48:23.378487+00:00",
   "lp_fade:v4.fun": "2026-12-23T01:48:23.378487+00:00",
   "stables:Avalanche": "2026-12-23T16:38:38.724610+00:00",
-  "stables:Pharos": "2026-12-24T21:35:20.280781+00:00",
+  "stables:Pharos": "2026-12-25T21:37:33.484747+00:00",
   "stables:Algorand": "2026-12-25T08:59:32.077041+00:00",
   "stables:Anubis": "2026-12-25T08:59:32.077041+00:00",
   "lp_accel:pools": "2026-12-25T01:50:21.152935+00:00",
@@ -609,18 +610,6 @@
   "lp_accel:tsunami": "2026-12-25T01:50:21.152935+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-22T15:53+00:00",
-   "key": "lp_accel:otc",
-   "text": "📈 <b>OTC</b> (Solana): комиссии $13k за 7д, +246% к прошлой неделе.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-22T15:53+00:00",
-   "key": "lp_fade:jupiter-studio",
-   "text": "🔻 <b>Jupiter Studio</b> (Solana) затухает: -75% н/н, в день ~$26 против пика $795k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
   {
    "t": "2026-12-22T15:53+00:00",
    "key": "lp_fade:ansem.io",
@@ -967,6 +956,18 @@
    "t": "2026-12-25T08:59+00:00",
    "key": "lp_accel:sapling",
    "text": "📈 <b>Sapling</b> (Solana, Robinhood Chain): комиссии $14k за 7д, +2341% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-25T21:37+00:00",
+   "key": "stables:Pharos",
+   "text": "💧 <b>Pharos</b>: стейблы +$8.1M за 7 дней (+79%). Всего $18.4M. TVL 30д -4.1%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-25T21:37+00:00",
+   "key": "lp_accel:otc",
+   "text": "📈 <b>OTC</b> (Solana): комиссии $23k за 7д, +215% к прошлой неделе.",
    "tg": false
   }
  ]
