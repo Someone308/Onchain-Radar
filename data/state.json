@@ -104,9 +104,11 @@
   "realize": 431,
   "rainbow-token-launchpad": 8955,
   "octopad-launchpad": 709,
-  "printr": 73145
+  "printr": 73145,
+  "otomate.fun": 581,
+  "treid": 253
  },
- "last_heavy": "2026-12-25T21:30:31.909806+00:00",
+ "last_heavy": "2026-12-26T01:36:56.656539+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -548,6 +550,43 @@
     "WBTC": 155.77,
     "cbBTC": 0.0
    }
+  },
+  "2026-12-26": {
+   "Ink": {
+    "eth": 23404.05,
+    "USDC": 0.0,
+    "USDT": 0.0,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "Unichain": {
+    "eth": 219368.35,
+    "USDC": 12.0,
+    "USDT": 52054.75,
+    "WBTC": 9.9,
+    "cbBTC": 0.0
+   },
+   "OP Mainnet": {
+    "eth": 219368.35,
+    "USDC": 18857595.98,
+    "USDT": 199034564.92,
+    "WBTC": 465.22,
+    "cbBTC": 0.0
+   },
+   "Soneium": {
+    "eth": 1841.74,
+    "USDC": 0.0,
+    "USDT": 106910.73,
+    "WBTC": 0.0,
+    "cbBTC": 0.0
+   },
+   "World Chain": {
+    "eth": 4538.6,
+    "USDC": 5.0,
+    "USDT": 0.0,
+    "WBTC": 155.77,
+    "cbBTC": 0.0
+   }
   }
  },
  "sent": {
@@ -558,7 +597,7 @@
   "stables:Arc": "2026-12-24T01:54:11.097215+00:00",
   "stables:Unichain": "2026-12-19T23:33:09.414236+00:00",
   "lp_accel:pons-v3": "2026-12-21T02:05:34.709243+00:00",
-  "lp_fade:montra": "2026-12-21T02:05:34.709243+00:00",
+  "lp_fade:montra": "2026-12-26T01:45:12.763711+00:00",
   "lp_accel:clanker": "2026-12-21T02:05:34.709243+00:00",
   "lp_fade:ascend-launchpad": "2026-12-25T08:59:32.077041+00:00",
   "lp_accel:squeeze": "2026-12-22T08:02:14.819010+00:00",
@@ -586,7 +625,7 @@
   "stables:Sui": "2026-12-23T21:38:04.212783+00:00",
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:jupiter-studio": "2026-12-22T15:53:35.132015+00:00",
-  "lp_accel:bags": "2026-12-22T15:53:35.132015+00:00",
+  "lp_accel:bags": "2026-12-26T01:45:12.763711+00:00",
   "lp_accel:otc": "2026-12-25T21:37:33.484747+00:00",
   "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-23T01:48:23.378487+00:00",
   "lp_hot:Robinhood Chain:pons-v3": "2026-12-20T15:18:05.831484+00:00",
@@ -601,7 +640,7 @@
   "lp_fade:basestonk": "2026-12-23T01:48:23.378487+00:00",
   "lp_fade:squeeze": "2026-12-23T01:48:23.378487+00:00",
   "lp_fade:v4.fun": "2026-12-23T01:48:23.378487+00:00",
-  "stables:Avalanche": "2026-12-23T16:38:38.724610+00:00",
+  "stables:Avalanche": "2026-12-26T01:45:12.763711+00:00",
   "stables:Pharos": "2026-12-25T21:37:33.484747+00:00",
   "stables:Algorand": "2026-12-25T08:59:32.077041+00:00",
   "stables:Anubis": "2026-12-25T08:59:32.077041+00:00",
@@ -610,24 +649,6 @@
   "lp_accel:tsunami": "2026-12-25T01:50:21.152935+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-22T15:53+00:00",
-   "key": "lp_fade:ansem.io",
-   "text": "🔻 <b>Ansem.io</b> (Solana) затухает: -81% н/н, в день ~$1 против пика $848k. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-22T21:33+00:00",
-   "key": "lp_hot:Robinhood Chain:long-xyz",
-   "text": "🔥 <b>Robinhood Chain / long-xyz</b>: 12 новых пулов за сутки с ликвидностью и покупателями, объём $246k.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-22T21:33+00:00",
-   "key": "lp_hot:Solana:pumpswap",
-   "text": "🔥 <b>Solana / pumpswap</b>: 9 новых пулов за сутки с ликвидностью и покупателями, объём $545.2M.",
-   "tg": false
-  },
   {
    "t": "2026-12-23T01:48+00:00",
    "key": "stables:Hyperliquid L1",
@@ -968,6 +989,24 @@
    "t": "2026-12-25T21:37+00:00",
    "key": "lp_accel:otc",
    "text": "📈 <b>OTC</b> (Solana): комиссии $23k за 7д, +215% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-26T01:45+00:00",
+   "key": "stables:Avalanche",
+   "text": "💧 <b>Avalanche</b>: стейблы +$74.5M за 7 дней (+8%). Всего $1.04B. TVL 30д -0.9%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-26T01:45+00:00",
+   "key": "lp_fade:montra",
+   "text": "🔻 <b>Montra</b> (Elysium) затухает: -62% н/н, в день ~$19k против пика $781k. Edge выдыхается, ищи следующую площадку.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-26T01:45+00:00",
+   "key": "lp_accel:bags",
+   "text": "📈 <b>Bags</b> (Solana, Robinhood Chain): комиссии $105k за 7д, +103% к прошлой неделе.",
    "tg": false
   }
  ]
