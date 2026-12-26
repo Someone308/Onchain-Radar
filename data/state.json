@@ -108,7 +108,7 @@
   "otomate.fun": 583,
   "treid": 253
  },
- "last_heavy": "2026-12-26T14:50:24.891532+00:00",
+ "last_heavy": "2026-12-26T19:22:35.290553+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -554,28 +554,28 @@
   },
   "2026-12-26": {
    "Ink": {
-    "eth": 23411.17,
+    "eth": 23415.44,
     "USDC": 0.0,
     "USDT": 0.0,
     "WBTC": 0.0,
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 218549.08,
+    "eth": 218568.51,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 218549.08,
+    "eth": 218568.51,
     "USDC": 18857595.98,
-    "USDT": 200027712.7,
+    "USDT": 200925083.52,
     "WBTC": 465.22,
     "cbBTC": 0.0
    },
    "Soneium": {
-    "eth": 1842.74,
+    "eth": 1840.32,
     "USDC": 0.0,
     "USDT": 106910.73,
     "WBTC": 0.0,
@@ -629,7 +629,7 @@
   "lp_accel:bags": "2026-12-26T01:45:12.763711+00:00",
   "lp_accel:otc": "2026-12-25T21:37:33.484747+00:00",
   "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-23T01:48:23.378487+00:00",
-  "lp_hot:Robinhood Chain:pons-v3": "2026-12-20T15:18:05.831484+00:00",
+  "lp_hot:Robinhood Chain:pons-v3": "2026-12-26T19:32:19.740613+00:00",
   "lp_fade:pons-v1": "2026-12-23T01:48:23.378487+00:00",
   "lp_accel:bonk.fun-launchpad": "2026-12-24T08:48:54.407446+00:00",
   "lp_accel:graphite-protocol": "2026-12-24T08:48:54.407446+00:00",
@@ -651,12 +651,6 @@
   "venue:Solana:fluxbeam": "2026-12-26T07:57:04.068433+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-23T08:46+00:00",
-   "key": "lp_fade:launch-coin-on-believe",
-   "text": "🔻 <b>Launch Coin on Believe</b> (Solana) затухает: -58% н/н, в день ~$2 против пика $5.6M. Edge выдыхается, ищи следующую площадку.",
-   "tg": false
-  },
   {
    "t": "2026-12-23T08:46+00:00",
    "key": "lp_hot:Robinhood Chain:uniswap-v4-robinhood",
@@ -1009,6 +1003,12 @@
    "t": "2026-12-26T14:59+00:00",
    "key": "lp_accel:sapling",
    "text": "📈 <b>Sapling</b> (Solana, Robinhood Chain): комиссии $14k за 7д, +2752% к прошлой неделе.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-26T19:32+00:00",
+   "key": "lp_hot:Robinhood Chain:pons-v3",
+   "text": "🔥 <b>Robinhood Chain / pons-v3</b>: 3 новых пулов за сутки с ликвидностью и покупателями, объём $27k.",
    "tg": false
   }
  ]
