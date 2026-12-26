@@ -108,7 +108,7 @@
   "otomate.fun": 583,
   "treid": 253
  },
- "last_heavy": "2026-12-26T19:22:35.290553+00:00",
+ "last_heavy": "2026-12-26T22:58:40.331539+00:00",
  "gt_dex_seen": {
   "Robinhood Chain": {
    "uniswap-v4-robinhood": "2026-12-17",
@@ -561,16 +561,16 @@
     "cbBTC": 0.0
    },
    "Unichain": {
-    "eth": 218568.51,
+    "eth": 218574.48,
     "USDC": 12.0,
     "USDT": 52054.75,
     "WBTC": 9.9,
     "cbBTC": 0.0
    },
    "OP Mainnet": {
-    "eth": 218568.51,
+    "eth": 218574.48,
     "USDC": 18857595.98,
-    "USDT": 200925083.52,
+    "USDT": 201525281.7,
     "WBTC": 465.22,
     "cbBTC": 0.0
    },
@@ -627,7 +627,7 @@
   "lp_fade:rise.rich": "2026-12-19T05:47:23.577749+00:00",
   "lp_fade:jupiter-studio": "2026-12-22T15:53:35.132015+00:00",
   "lp_accel:bags": "2026-12-26T01:45:12.763711+00:00",
-  "lp_accel:otc": "2026-12-25T21:37:33.484747+00:00",
+  "lp_accel:otc": "2026-12-26T23:06:34.005065+00:00",
   "lp_hot:Robinhood Chain:uniswap-v3-robinhood": "2026-12-23T01:48:23.378487+00:00",
   "lp_hot:Robinhood Chain:pons-v3": "2026-12-26T19:32:19.740613+00:00",
   "lp_fade:pons-v1": "2026-12-23T01:48:23.378487+00:00",
@@ -642,7 +642,7 @@
   "lp_fade:squeeze": "2026-12-23T01:48:23.378487+00:00",
   "lp_fade:v4.fun": "2026-12-23T01:48:23.378487+00:00",
   "stables:Avalanche": "2026-12-26T01:45:12.763711+00:00",
-  "stables:Pharos": "2026-12-25T21:37:33.484747+00:00",
+  "stables:Pharos": "2026-12-26T23:06:34.005065+00:00",
   "stables:Algorand": "2026-12-26T14:59:18.887832+00:00",
   "stables:Anubis": "2026-12-26T14:59:18.887832+00:00",
   "lp_accel:pools": "2026-12-26T07:57:04.068433+00:00",
@@ -651,18 +651,6 @@
   "venue:Solana:fluxbeam": "2026-12-26T07:57:04.068433+00:00"
  },
  "alert_log": [
-  {
-   "t": "2026-12-23T08:46+00:00",
-   "key": "lp_hot:Robinhood Chain:uniswap-v4-robinhood",
-   "text": "🔥 <b>Robinhood Chain / uniswap-v4-robinhood</b>: 6 новых пулов за сутки с ликвидностью и покупателями, объём $1115.4M.",
-   "tg": false
-  },
-  {
-   "t": "2026-12-23T16:38+00:00",
-   "key": "stables:Avalanche",
-   "text": "💧 <b>Avalanche</b>: стейблы +$64.2M за 7 дней (+6%). Всего $1.11B. TVL 30д -5.3%.",
-   "tg": false
-  },
   {
    "t": "2026-12-23T16:38+00:00",
    "key": "stables:Pharos",
@@ -1009,6 +997,18 @@
    "t": "2026-12-26T19:32+00:00",
    "key": "lp_hot:Robinhood Chain:pons-v3",
    "text": "🔥 <b>Robinhood Chain / pons-v3</b>: 3 новых пулов за сутки с ликвидностью и покупателями, объём $27k.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-26T23:06+00:00",
+   "key": "stables:Pharos",
+   "text": "💧 <b>Pharos</b>: стейблы +$7.3M за 7 дней (+64%). Всего $18.7M. TVL 30д -5.6%.",
+   "tg": false
+  },
+  {
+   "t": "2026-12-26T23:06+00:00",
+   "key": "lp_accel:otc",
+   "text": "📈 <b>OTC</b> (Solana): комиссии $22k за 7д, +214% к прошлой неделе.",
    "tg": false
   }
  ]
