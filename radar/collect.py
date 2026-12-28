@@ -293,6 +293,182 @@ def bridges_layer(state):
     return {"chains": out, "history_days": len(days), "source": b["source"]}
 
 
+# ---------------- Token leaders (GeckoTerminal OHLCV) ----------------
+BASE_SYMS = re.compile(r"^(W?ETH|USDC(\.e)?|USDT0?|USD₮0|USDG|USDe|sUSDe|DAI|GHO|frxUSD|W?BTC|kBTC|cbBTC|wstETH|weETH|W?SOL|USD1|PYUSD|W?HYPE|STRK|kHYPE|stHYPE)$", re.I)
+
+
+def _ohlcv(net, pool):
+    j = FETCH(f"https://api.geckoterminal.com/api/v2/networks/{net}/pools/{pool}/ohlcv/day?limit=31&currency=usd")
+    time.sleep(CFG["tokens"]["sleep_sec"])
+    try:
+        rows = sorted(j["data"]["attributes"]["ohlcv_list"], key=lambda x: x[0])
+    except (TypeError, KeyError):
+        return None
+    return [[int(r[0]), float(r[4]), float(r[5])] for r in rows]
+
+
+def _chg(closes, n):
+    if len(closes) <= n or not closes[-1 - n]:
+        return None
+    return round((closes[-1] / closes[-1 - n] - 1) * 100, 1)
+
+
+def tokens_layer(state):
+    t = CFG["tokens"]
+    first_seen = state.setdefault("tok_first_seen", {})
+    out = {}
+    for chain, net in CFG["gecko_networks"].items():
+        best = {}
+        for sort in ("h24_volume_usd_desc", "h24_tx_count_desc"):
+            for pg in range(1, t["pages"] + 1):
+                j = FETCH(f"https://api.geckoterminal.com/api/v2/networks/{net}/pools?page={pg}&sort={sort}&include=base_token")
+                time.sleep(CFG["tokens"]["sleep_sec"])
+                if not j or not j.get("data"):
+                    break
+                inc = {x["id"]: x.get("attributes", {}) for x in j.get("included", [])}
+                for d in j["data"]:
+                    a = d["attributes"]
+                    bid = d["relationships"]["base_token"]["data"]["id"]
+                    sym = inc.get(bid, {}).get("symbol") or (a.get("name") or "?").split(" /")[0]
+                    if BASE_SYMS.match(sym or ""):
+                        continue
+                    liq = float(a.get("reserve_in_usd") or 0)
+                    if liq < t["min_liq"]:
+                        continue
+                    tx = (a.get("transactions") or {}).get("h24") or {}
+                    rec = {"sym": sym, "name": inc.get(bid, {}).get("name"), "token": bid.split("_", 1)[-1],
+                           "pool": a["address"], "dex": d["relationships"]["dex"]["data"]["id"],
+                           "liq": round(liq), "mc": round(float(a.get("market_cap_usd") or a.get("fdv_usd") or 0)),
+                           "v24": round(float((a.get("volume_usd") or {}).get("h24") or 0)),
+                           "ch24": float((a.get("price_change_percentage") or {}).get("h24") or 0),
+                           "buyers": int(tx.get("buyers") or 0), "sellers": int(tx.get("sellers") or 0),
+                           "created": (a.get("pool_created_at") or "")[:10]}
+                    k = rec["token"]
+                    if k not in best or rec["liq"] > best[k]["liq"]:
+                        best[k] = rec
+        toks = sorted(best.values(), key=lambda r: -r["v24"])[: t["ohlcv_top"]]
+        fs = first_seen.setdefault(chain, {})
+        day = now_utc().strftime("%Y-%m-%d")
+        series = {}
+        for r in toks:
+            o = _ohlcv(net, r["pool"])
+            if not o:
+                continue
+            closes = [x[1] for x in o]
+            vols = [x[2] for x in o]
+            series[r["token"]] = o
+            r["ch7"], r["ch14"], r["ch30"] = _chg(closes, 7), _chg(closes, 14), _chg(closes, 30)
+            lo14 = min(closes[-15:]) if len(closes) >= 2 else None
+            r["x_low14"] = round(closes[-1] / lo14, 2) if lo14 else None
+            v7, vp7 = sum(vols[-7:]), sum(vols[-14:-7])
+            r["v7"] = round(v7)
+            r["vtrend"] = round((v7 / vp7 - 1) * 100) if vp7 else None
+            r["spark"] = [round(c, 10) for c in closes[-30:]]
+            r["first_seen"] = fs.setdefault(r["token"], day)
+        # breadth timeline: per day, tokens up >= x over trailing 7d (liquid only)
+        lead = [r for r in toks if r.get("spark") and r["liq"] >= t["breadth_min_liq"]]
+        timeline = []
+        days = sorted({x[0] for o in series.values() for x in o})[-24:]
+        for dts in days:
+            n = 0
+            for r in lead:
+                o = {x[0]: x[1] for x in series[r["token"]]}
+                prev = o.get(dts - 7 * 86400)
+                if prev and o.get(dts) and o[dts] / prev >= t["breadth_mult"]:
+                    n += 1
+            timeline.append([dt.datetime.utcfromtimestamp(dts).strftime("%m-%d"), n])
+        out[chain] = {"network": net, "tokens": toks, "breadth": timeline,
+                      "winners14": sum(1 for r in lead if (r.get("ch14") or 0) >= 100)}
+    return out
+
+
+def heat_scores(out):
+    """0-100 per target chain: clean inflow, breadth of winners, momentum, activity, buyers.
+    Parts without data are left out and the rest is rescaled."""
+    chains = {c["n"]: c for c in out.get("chains") or []}
+    res = {}
+    clamp = lambda x: max(0.0, min(1.0, x))
+    W = {"inflow": 25, "breadth": 30, "momentum": 15, "activity": 15, "buyers": 15}
+    for chain in CFG["targets"]:
+        c = chains.get(chain, {})
+        tk = (out.get("tokens") or {}).get(chain)
+        parts, reasons = {}, []
+        if c.get("st") and c.get("s30") is not None:
+            base = max(c["st"] - c["s30"], 1)
+            inflow_pct = c["s30"] / base * 100
+            parts["inflow"] = clamp(inflow_pct / 30) * clamp(c["s30"] / 50)  # needs +$50M to count fully
+            reasons.append(f"стейблы {c['s30']:+.1f}M за 30д ({inflow_pct:+.0f}%)")
+        if c.get("v30c") is not None:
+            parts["activity"] = clamp(c["v30c"] / 100)
+            reasons.append(f"DEX 30д {c['v30c']:+.0f}% к пред.")
+        if tk and tk.get("tokens"):
+            toks = tk["tokens"]
+            win = tk.get("winners14", 0)
+            c7 = sorted(r["ch7"] for r in toks if r.get("ch7") is not None)
+            med7 = c7[len(c7) // 2] if c7 else 0
+            buyers = sum(r.get("buyers") or 0 for r in toks)
+            parts.update({"breadth": clamp(win / 5), "momentum": clamp(med7 / 50), "buyers": clamp(buyers / 3000)})
+            reasons.insert(1, f"{win} токенов x2+ за 14д")
+            reasons.append(f"медиана 7д по лидерам {med7:+.0f}%")
+            reasons.append(f"{buyers:,} покупателей за 24ч в топ-токенах".replace(",", " "))
+        else:
+            reasons.append("нет данных по токенам")
+        wsum = sum(W[k] for k in parts) or 1
+        score = round(sum(parts[k] * W[k] for k in parts) / wsum * 100)
+        res[chain] = {"score": score, "parts": {k: round(parts.get(k, 0), 2) for k in W}, "reasons": reasons,
+                      "partial": len(parts) < len(W)}
+    return res
+
+# ---------------- All bridges per chain (ETHBEAT, ex-L2BEAT) ----------------
+def ethbeat_layer(state):
+    out = {}
+    for chain, pid in CFG["ethbeat"]["projects"].items():
+        toks = FETCH(f"https://api.ethbeat.org/v1/project/{pid}/tokens") or []
+        chart = FETCH(f"https://api.ethbeat.org/v1/tvs/{pid}?range=30d") or []
+        time.sleep(1)
+        if not isinstance(chart, list) or not chart:
+            continue
+        chart = sorted(chart, key=lambda p: p["timestamp"])
+        last = chart[-1]
+
+        def at(days):
+            ts = last["timestamp"] - days * 86400
+            older = [p for p in chart if p["timestamp"] <= ts]
+            return older[-1] if older else None
+
+        def d(a, b, f):
+            try:
+                return round(f(a) - f(b)) if a and b else None
+            except (KeyError, TypeError):
+                return None
+        p7, p30 = at(7), chart[0]
+        by_bridge = {}
+        for x in toks if isinstance(toks, list) else []:
+            names = " + ".join(b.get("name", "?") for b in ((x.get("bridgedUsing") or {}).get("bridges") or []))
+            if not names:
+                names = {"native": "выпущен в сети", "canonical": "канонический мост"}.get(x.get("source"), "другое")
+            by_bridge[names] = by_bridge.get(names, 0) + float(x.get("valueUsd") or 0)
+        top = sorted(toks if isinstance(toks, list) else [], key=lambda x: -float(x.get("valueUsd") or 0))[:10]
+        out[chain] = {
+            "total": round(last["totalTvs"]), "eth_price": last.get("ethPrice"),
+            "src": {k: round(v) for k, v in (last.get("bySource") or {}).items()},
+            "cat": {k: round(v) for k, v in (last.get("byCategory") or {}).items()},
+            "d7": d(last, p7, lambda p: p["totalTvs"]), "d30": d(last, p30, lambda p: p["totalTvs"]),
+            "st7": d(last, p7, lambda p: p["byCategory"]["stablecoins"]), "st30": d(last, p30, lambda p: p["byCategory"]["stablecoins"]),
+            "ext30": d(last, p30, lambda p: p["bySource"]["external"]), "can30": d(last, p30, lambda p: p["bySource"]["canonical"]),
+            "ser": [round(p["totalTvs"] / 1e6, 1) for p in chart[::4] + [last]],
+            "bridges": sorted([[k, round(v)] for k, v in by_bridge.items()], key=lambda x: -x[1])[:8],
+            "top": [[x.get("symbol"), round(float(x.get("valueUsd") or 0)), x.get("source"),
+                     " + ".join(b.get("name", "") for b in ((x.get("bridgedUsing") or {}).get("bridges") or []))] for x in top],
+        }
+    return out
+
+
+def eth_price():
+    j = FETCH("https://coins.llama.fi/prices/current/coingecko:ethereum") or {}
+    return ((j.get("coins") or {}).get("coingecko:ethereum") or {}).get("price")
+
+
 # ---------------- main ----------------
 def load_state():
     try:
@@ -327,6 +503,25 @@ def main():
     out["gecko"] = gecko_layer(state)
     log("Bridges via RPC")
     out["bridges"] = bridges_layer(state)
+    out["bridges"]["eth_price"] = eth_price()
+    log("All bridges (ETHBEAT)")
+    out["ethbeat"] = ethbeat_layer(state)
+    log("Token leaders")
+    out["tokens"] = tokens_layer(state)
+    out["heat"] = heat_scores(out)
+    log("Comeback watchlist")
+    from comeback import comeback_layer
+    cb = CFG["comeback"]
+    last_cb = state.get("last_cb_discovery")
+    cb_due = (not last_cb or (t - dt.datetime.fromisoformat(last_cb)).total_seconds() / 60 >= cb["every_min"]
+              or os.environ.get("RADAR_FORCE_HEAVY") == "1")
+    try:
+        out["comeback"] = comeback_layer(state, FETCH, cb, log, run_discovery=cb_due)
+        if cb_due:
+            state["last_cb_discovery"] = t.isoformat()
+    except Exception as e:  # never let the watchlist break the main run
+        log(f"comeback failed: {e!r}")
+        out["comeback"] = prev.get("comeback")
 
     from alerts import run_alerts
     out["alerts"] = run_alerts(out, state, CFG)

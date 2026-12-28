@@ -80,6 +80,21 @@ def rules(data, state, cfg):
         if d1 and eth and d1 / max(eth - d1, 1e-9) * 100 >= A["bridge_eth_inflow_1d_pct"]:
             out.append((f"bridge:{chain}",
                         f"🌉 <b>{html.escape(chain)}</b>: +{d1:,.0f} ETH в канонический мост за сутки (всего {eth:,.0f} ETH)."))
+    # 5. chain ignition: breadth of x2 tokens jumps (the Ink pattern)
+    for chain, tk in (data.get("tokens") or {}).items():
+        b = tk.get("breadth") or []
+        if len(b) >= 8:
+            now_n, wk_n = b[-1][1], b[-8][1]
+            if now_n >= 3 and now_n >= wk_n + 2:
+                top = sorted([r for r in tk.get("tokens", []) if r.get("ch7") is not None], key=lambda r: -r["ch7"])[:3]
+                names = ", ".join(f"{html.escape(r['sym'])} {r['ch7']:+.0f}%" for r in top)
+                out.append((f"ignite:{chain}",
+                            f"🔥 <b>{html.escape(chain)} разгорается</b>: {now_n} токенов x2 за 7 дней (неделю назад {wk_n}). {names}"))
+        for r in tk.get("tokens", []):
+            if (r.get("ch7") or 0) >= 100 and r["liq"] >= 50000 and r["buyers"] >= 100:
+                out.append((f"tok:{chain}:{r['token']}",
+                            f"⚡ <b>{html.escape(r['sym'])}</b> ({html.escape(chain)}): {r['ch7']:+.0f}% за 7д, капа {_k(r['mc'])}, "
+                            f"ликвидность {_k(r['liq'])}, {r['buyers']} покупателей за 24ч."))
     return out
 
 
