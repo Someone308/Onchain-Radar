@@ -55,6 +55,15 @@ def fake(url, body=None, **k):
         tc = [[NOW - (start - i) * 86400, v] for i, v in enumerate(vals[:start])]
         return {"url": "https://example.org", "totalDataChart": tc,
                 "totalDataChartBreakdown": [[t, {chain: {slug: v}}] for t, v in tc]}
+    if "ethbeat" in url:
+        if "/tokens" in url:
+            return [{"symbol":"USDe","valueUsd":5e8,"source":"external","bridgedUsing":{"bridges":[{"name":"Layer Zero v2 OFT"}]}},{"symbol":"ETH","valueUsd":4e7,"source":"canonical"}]
+        return [{"timestamp":NOW-(30-i)*86400,"totalTvs":5e8+i*1e7,"bySource":{"native":1e6,"canonical":4e7,"external":4e8+i*1e7},"byCategory":{"stablecoins":4e8+i*1e7,"eth":4e7},"ethPrice":1600} for i in range(31)]
+    if "prices/current" in url:
+        return {"coins":{"coingecko:ethereum":{"price":1600}}}
+    if "/ohlcv/" in url:
+        now=NOW;base=random.uniform(0.0001,1);mult=random.choice([1,1,3,6])
+        return {"data":{"attributes":{"ohlcv_list":[[now-(30-i)*86400,0,0,0,base*(1+(mult-1)*i/30)*random.uniform(.9,1.1),random.uniform(1e4,1e6)] for i in range(31)][::-1]}}}
     if "geckoterminal" in url:
         net = url.split("/networks/")[1].split("/")[0]
         data = []
@@ -67,7 +76,12 @@ def fake(url, body=None, **k):
                          "price_change_percentage": {"h24": "12.5"},
                          "pool_created_at": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=random.uniform(1, 200))).isoformat()},
                          "relationships": {"dex": {"data": {"id": dex}}}})
-        return {"data": data}
+        inc=[]
+        for i,d in enumerate(data):
+            d["relationships"]["base_token"]={"data":{"id":f"{net}_0xtok{i}"}}
+            d["attributes"]["market_cap_usd"]=str(random.uniform(1e4,5e6))
+            inc.append({"id":f"{net}_0xtok{i}","attributes":{"symbol":random.choice(["WETH",f"MEME{i}",f"CAT{i}"]),"name":f"Token {i}"}})
+        return {"data": data,"included":inc}
     if "telegram" in url:
         return {"ok": True}
     raise RuntimeError("unmocked " + url)
@@ -75,11 +89,15 @@ def fake(url, body=None, **k):
 
 collect.FETCH = fake
 collect.CFG["gecko"]["sleep_sec"] = 0
+collect.CFG["tokens"]["sleep_sec"] = 0
 os.environ["RADAR_FORCE_HEAVY"] = "1"
 collect.main()
 collect.main()  # second run: venues seeded, alerts dedup
 d = json.load(open(collect.OUT_PATH))
 print("chains", len(d["chains"]), "lps", len(d["launchpads"]), "gecko", {k: len(v["dexes"]) for k, v in d["gecko"].items()})
+print("tokens",{k:(len(v["tokens"]),v["winners14"],v["breadth"][-3:]) for k,v in d["tokens"].items()})
+print("heat",{k:v["score"] for k,v in d["heat"].items()})
+print("ethbeat",{k:(v["total"],v["d30"],v["bridges"][:1]) for k,v in d["ethbeat"].items()}, d["bridges"].get("eth_price"))
 print("bridges", {k: v["eth"] for k, v in d["bridges"]["chains"].items()})
 for a in d["alerts"][:12]:
     print("-", a["key"], "|", a["text"][:110])
