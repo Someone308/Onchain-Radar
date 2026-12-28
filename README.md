@@ -1,50 +1,82 @@
 # Onchain Radar
 
-Живой радар ликвидности и лаунчпадов. Работает бесплатно на GitHub Actions: каждые 30 минут собирает данные, обновляет дэшборд на GitHub Pages и шлёт сигналы в Telegram.
+Живой радар ликвидности, лаунчпадов и камбэк-токенов для Robinhood Chain, Ink, Elysium, Starknet и Solana. Работает бесплатно на GitHub Actions: сборщик запускается по расписанию, кладёт данные в `docs/data/latest.json`, дашборд на GitHub Pages читает их и обновляется сам. Сигналы в Telegram по желанию.
 
 ## Что внутри
 
-| Слой | Источник | Как часто |
+| Вкладка | Источник | Как часто |
 |---|---|---|
-| Стейблы, TVL, DEX-объём по сетям | DefiLlama (бесплатный API) | раз в ~2 часа |
-| Лаунчпады с реальной активностью (по комиссиям) | DefiLlama, категория Launchpad | раз в ~2 часа |
-| Площадки по пулам, новые лаунчпады до DefiLlama | GeckoTerminal: Robinhood, Elysium, Ink, Starknet, Solana | каждые 30 минут |
-| ETH, USDC, USDT, WBTC, cbBTC в канонических мостах | Ethereum RPC, адреса из Optimism superchain-registry | каждые 30 минут, история копится ежедневно |
+| Обзор, оценка сети 0–100 | всё ниже | каждый запуск |
+| Лидеры роста (токены) | GeckoTerminal: пулы + дневные свечи | каждый запуск |
+| Камбэк-лист: токены с ATH капой от $500k | CoinGecko (ATH, категории лаунчпадов) + GeckoTerminal (возраст, ликвидность, покупатели, холдеры) | поиск новых раз в 6 часов, цены каждый запуск |
+| Сети: стейблы, TVL, DEX-объём | DefiLlama | раз в ~2 часа |
+| Лаунчпады по комиссиям | DefiLlama, категория Launchpad | раз в ~2 часа |
+| Площадки и новые пулы | GeckoTerminal | каждый запуск |
+| Мосты (все, по активам) | ETHBEAT API (бывший L2BEAT) + Ethereum RPC для канонических мостов | каждый запуск |
+| Сигналы | `radar/alerts.py` | каждый запуск |
+| Кейсы | зашиты в страницу | вручную |
 
-Сигналы (`radar/alerts.py`, пороги в `config.json` → `alerts`):
-- 💧 приток стейблов в сеть: от $50M за 7 дней или от +15%;
-- 🚀 новый лаунчпад: моложе 14 дней и комиссии от $30k в сутки (паттерн Pons V2);
-- 📈 разгон лаунчпада на твоих сетях: комиссии от $5k за неделю и +100% неделя к неделе;
-- 🔻 затухание: −50% неделя к неделе и меньше 25% от пика (паттерн Montra);
-- 🆕 новая площадка на твоей сети с живыми пулами; 🔥 площадка-лаунчпад с 3+ новыми живыми пулами за сутки;
-- 🌉 приток ETH в канонический мост от +5% за сутки.
+Правила камбэк-листа (`config.json` → `comeback`):
+- ATH капа от `min_ath_mc` ($500k);
+- Solana и Robinhood: только токены моложе `max_age_days` (90 дней), остальные сети любой возраст;
+- `seeds`: токены, которых нет на CoinGecko (найдены на Defined), сборщик ведёт их через GeckoTerminal и считает ATH по дневным свечам;
+- «Живость» 0–100: оборот к капе, покупатели за 24ч, ликвидность, рост 7д, прирост холдеров за 7 дней (история холдеров копится в `data/state.json`).
 
-Каждый сигнал повторяется не чаще раза в 24 часа.
+## Структура
 
-## Запуск (10 минут)
+```
+.github/workflows/radar.yml   расписание и запуск
+config.json                   сети, пороги, камбэк-лист, мосты
+radar/collect.py              сборщик (только стандартная библиотека Python)
+radar/comeback.py             камбэк-лист
+radar/alerts.py               сигналы и Telegram
+docs/template.html            исходник страницы
+docs/cases.js                 кейсы, вставляются в шаблон вместо /*CASES*/
+docs/index.html               готовая страница для GitHub Pages
+docs/data/latest.json         данные для страницы (пишет сборщик)
+data/state.json               история и память между запусками (пишет сборщик)
+tests/mock_run.py             прогон всего пайплайна на синтетических данных
+tests/mock_comeback.py        тест камбэк-листа
+```
 
-1. **Репозиторий.** На github.com нажми New repository, назови `onchain-radar`, сделай **Public** (Pages и Actions для публичного репо бесплатны без лимитов). Загрузи все файлы из архива (Add file → Upload files, перетащи содержимое папки целиком, включая `.github`).
-   Если папка `.github` не загрузилась через браузер: Add file → Create new file, имя `.github/workflows/radar.yml`, вставь содержимое файла из архива.
-2. **Telegram-бот.**
-   - В Telegram открой @BotFather → `/newbot` → получишь токен. Никому его не пересылай, в том числе в чат с Claude.
-   - Напиши своему боту любое сообщение.
-   - Открой в браузере `https://api.telegram.org/bot<ТОКЕН>/getUpdates` и найди `"chat":{"id":123456789` — это твой chat id.
-3. **Секреты.** В репозитории: Settings → Secrets and variables → Actions → New repository secret:
-   - `TELEGRAM_BOT_TOKEN` = токен;
-   - `TELEGRAM_CHAT_ID` = chat id.
-4. **Права на запись.** Settings → Actions → General → Workflow permissions → **Read and write permissions** → Save.
-5. **Дэшборд.** Settings → Pages → Source: Deploy from a branch → Branch `main`, папка `/docs` → Save. Адрес будет `https://<твой-логин>.github.io/onchain-radar/`.
-6. **Первый запуск.** Вкладка Actions → radar → Run workflow (галочка «Обновить DefiLlama принудительно»). Через 3–6 минут данные появятся на дэшборде, сигналы придут в Telegram.
+## Запуск с нуля (10–15 минут)
 
-Первый прогон по GeckoTerminal только запоминает существующие площадки, чтобы не завалить тебя сообщениями. Новые площадки начнут приходить со второго запуска.
+1. **Репозиторий.** github.com → New repository → имя `Onchain-Radar` → **Public** (для публичного репо Actions и Pages бесплатны) → Create.
+2. **Загрузи файлы.** Add file → Upload files → перетащи **содержимое** папки `onchain-radar` (не саму папку). Папка `.github` в браузере часто не загружается: тогда Add file → Create new file, в поле имени набери `.github/workflows/radar.yml` и вставь текст файла. Commit changes.
+3. **Права на запись.** Settings → Actions → General → Workflow permissions → **Read and write permissions** → Save. Без этого сборщик не сможет сохранить данные.
+4. **Дашборд.** Settings → Pages → Source: Deploy from a branch → Branch `main`, папка `/docs` → Save. Через минуту страница будет на `https://<логин>.github.io/Onchain-Radar/`.
+5. **Первый запуск.** Вкладка Actions → если просит, нажми «I understand my workflows, go ahead and enable them» → слева `radar` → Run workflow → поставь галочку «Обновить DefiLlama принудительно» → Run. Первый прогон идёт 10–20 минут (CoinGecko и GeckoTerminal медленные на бесплатных лимитах).
+6. **Проверь.** Зелёная галочка в Actions и новый коммит `data ...` в репозитории. Обнови страницу дашборда: вверху время «Обновлено», вкладка «Камбэк-лист» заполнена.
+7. **Telegram (по желанию).** @BotFather → `/newbot` → токен. Напиши боту любое сообщение, открой `https://api.telegram.org/bot<ТОКЕН>/getUpdates`, найди `"chat":{"id":...}`. Settings → Secrets and variables → Actions → New repository secret: `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`. Токен никому не пересылай.
+
+## Обновление уже работающего репозитория
+
+Замени файлы на новые (Add file → Upload files в нужной папке, или открой файл → карандаш → вставь новый текст → Commit). Обязательно вместе: `radar/collect.py`, `radar/comeback.py`, `radar/alerts.py`, `config.json`, `docs/index.html`, `docs/template.html`, `.github/workflows/radar.yml`. Файлы `docs/data/latest.json` и `data/state.json` не трогай: в них история.
+
+## Расписание
+
+`cron: "7,37 * * * *"` = каждые 30 минут. На практике GitHub запускает малоактивные репозитории раз в 1–6 часов, это нормально. Запустить вручную: Actions → radar → Run workflow.
 
 ## Настройка
 
-- Сети: `config.json` → `targets` и `gecko_networks` (id сетей GeckoTerminal).
+- Сети: `config.json` → `targets`, `gecko_networks` (id сетей GeckoTerminal).
 - Пороги сигналов: `config.json` → `alerts`.
-- Мосты: `config.json` → `bridges.chains`. Сейчас подключены OP Stack сети (Ink, Unichain, OP Mainnet, Soneium, World Chain). Robinhood Chain, Starknet и Elysium устроены иначе: их адреса мостов нужно добавить отдельно.
-- Расписание: `.github/workflows/radar.yml` → `cron`. GitHub может задерживать запуск по расписанию на 5–15 минут в часы пик.
+- Камбэк-лист: `config.json` → `comeback` (категории CoinGecko по сетям, возраст, порог ATH, `seeds`).
+- Мосты: `config.json` → `bridges` (канонические OP Stack) и `ethbeat.projects`.
+- Кейсы: правь `docs/cases.js` и пересобери страницу:
+  `python -c "open('docs/index.html','w').write(open('docs/template.html').read().replace('/*CASES*/',open('docs/cases.js').read()))"`
+
+## Если что-то не работает
+
+- **Красный крестик в Actions:** открой запуск → шаг «Collect + alerts» → последние строки лога. Сборщик не падает из-за одного источника: слой с ошибкой берётся из прошлого запуска.
+- **`Permission denied` / `403` при push:** не включён пункт 3.
+- **Страница пустая или 404:** не включён пункт 4, или ещё не прошёл первый запуск.
+- **Камбэк-лист пустой:** CoinGecko иногда режет запросы с серверов GitHub. Следующий запуск подтянет; ручной запуск с галочкой форсирует поиск.
+- **Долгий запуск:** лимит 45 минут в `radar.yml` (`timeout-minutes`).
 
 ## Проверка без сети
 
-`python tests/mock_run.py` прогоняет весь пайплайн на синтетических данных той же формы, что у настоящих API.
+```
+python tests/mock_run.py
+python tests/mock_comeback.py
+```
