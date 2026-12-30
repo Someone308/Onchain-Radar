@@ -4,14 +4,16 @@
   "Elysium",
   "Ink",
   "Starknet",
-  "Solana"
+  "Solana",
+  "X Layer"
  ],
  "gecko_networks": {
   "Robinhood Chain": "robinhood",
   "Elysium": "elysium",
   "Ink": "ink",
   "Starknet": "starknet-alpha",
-  "Solana": "solana"
+  "Solana": "solana",
+  "X Layer": "x-layer"
  },
  "defillama_heavy_every_min": 110,
  "chain_min_tvl_musd": 5,
@@ -22,7 +24,7 @@
   "sleep_sec": 2.3,
   "liquid_pool_min_usd": 5000,
   "liquid_pool_min_buyers24": 10,
-  "launchpad_name_regex": "pump|launch|\\.fun|fun$|-fun|pad|bond|clank|bankr|virtual|pons|zora|flap|four|bags|believe|moon|stonk|etch|inky|dyor|squeeze|frontier|o1-|kickstart|mint-club|fobo|long-xyz|goo-"
+  "launchpad_name_regex": "pump|launch|\\.fun|fun$|-fun|pad|bond|clank|bankr|virtual|pons|zora|flap|four|bags|believe|moon|stonk|etch|inky|dyor|squeeze|frontier|o1-|kickstart|mint-club|fobo|long-xyz|goo-|ignix|flap|potato"
  },
  "bridges": {
   "eth_rpcs": [
@@ -95,7 +97,7 @@
  "tokens": {
   "pages": 2,
   "min_liq": 5000,
-  "ohlcv_top": 20,
+  "ohlcv_top": 10,
   "breadth_min_liq": 20000,
   "breadth_mult": 2.0,
   "sleep_sec": 4.5
@@ -109,7 +111,8 @@
    "Unichain": "unichain",
    "Base": "base",
    "OP Mainnet": "optimism",
-   "Arbitrum": "arbitrum"
+   "Arbitrum": "arbitrum",
+   "X Layer": "xlayer"
   }
  },
  "comeback": {
@@ -168,6 +171,15 @@
      "starknet-ecosystem"
     ],
     "pages": 1,
+    "max_platforms": 3
+   },
+   "X Layer": {
+    "gt": "x-layer",
+    "platform": "x-layer",
+    "categories": [
+     "x-layer-ecosystem"
+    ],
+    "pages": 2,
     "max_platforms": 3
    }
   },
