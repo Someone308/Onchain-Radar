@@ -168,8 +168,10 @@ def flags(t):
     return f
 
 
-def comeback_layer(state, fetch, cfg, log, run_discovery=True):
-    """Returns {"asof", "items": [...], "rules": {...}}; mutates state['cb_watch']."""
+def comeback_layer(state, fetch, cfg, log, run_discovery=True, deadline=None):
+    """Returns {"asof", "items": [...], "rules": {...}}; mutates state['cb_watch'].
+    deadline: unix time; slow enrichment steps are skipped once it passes (resume next run)."""
+    late = lambda: deadline is not None and time.time() > deadline
     W = state.setdefault("cb_watch", {})          # key chain:addr -> stored row
     HH = state.setdefault("cb_holders", {})       # key -> [[date, count], ...]
     gt_sleep = cfg.get("gt_sleep", 6.5)
@@ -227,6 +229,9 @@ def comeback_layer(state, fetch, cfg, log, run_discovery=True):
     for k, w in W.items():
         by_chain.setdefault(w["chain"], []).append(w)
     for chain, ws in by_chain.items():
+        if late():
+            log(f"  comeback: time budget reached, GT {chain} skipped this run")
+            continue
         net = cfg["chains"][chain]["gt"]
         g = _gt_multi(fetch, net, [w["addr"] for w in ws], gt_sleep)
         for w in ws:
@@ -237,7 +242,7 @@ def comeback_layer(state, fetch, cfg, log, run_discovery=True):
             for f in ("sym", "name", "img"):
                 if not w.get(f) and x.get(f) and x[f] != "missing.png":
                     w[f] = x[f].upper() if f == "sym" else x[f]
-            if not w.get("cg") and x["price"] and x["pool"] and (w.get("ohlcv_day") != today_s):
+            if not w.get("cg") and x["price"] and x["pool"] and (w.get("ohlcv_day") != today_s) and not late():
                 o = _ohlcv_ath(fetch, net, x["pool"], gt_sleep)
                 if o:
                     w.update(o)
@@ -261,6 +266,8 @@ def comeback_layer(state, fetch, cfg, log, run_discovery=True):
     today = _now().date().isoformat()
     order = sorted(W.items(), key=lambda kv: kv[1].get("holders_asof") or "")
     for k, w in order[: cfg.get("holders_per_run", 12)]:
+        if late():
+            break
         cnt, top10 = _holders(fetch, cfg["chains"][w["chain"]]["gt"], w["addr"], gt_sleep)
         w["holders_asof"] = _now().isoformat(timespec="seconds")
         if cnt:

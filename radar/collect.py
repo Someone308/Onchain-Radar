@@ -477,6 +477,13 @@ def load_state():
         return {}
 
 
+def save(out, state):
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
+    json.dump(out, open(OUT_PATH, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(state, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def main():
     t0 = time.time()
     state = load_state()
@@ -509,6 +516,11 @@ def main():
     log("Token leaders")
     out["tokens"] = tokens_layer(state)
     out["heat"] = heat_scores(out)
+    # checkpoint: if the runner is killed during the slow comeback layer, the
+    # main radar data is already on disk and the workflow still commits it
+    out["comeback"] = prev.get("comeback")
+    save(out, state)
+    log(f"checkpoint saved at {time.time() - t0:.0f}s")
     log("Comeback watchlist")
     from comeback import comeback_layer
     cb = CFG["comeback"]
@@ -516,7 +528,8 @@ def main():
     cb_due = (not last_cb or (t - dt.datetime.fromisoformat(last_cb)).total_seconds() / 60 >= cb["every_min"]
               or os.environ.get("RADAR_FORCE_HEAVY") == "1")
     try:
-        out["comeback"] = comeback_layer(state, FETCH, cb, log, run_discovery=cb_due)
+        out["comeback"] = comeback_layer(state, FETCH, cb, log, run_discovery=cb_due,
+                                       deadline=t0 + float(os.environ.get("RADAR_BUDGET_MIN", "50")) * 60)
         if cb_due:
             state["last_cb_discovery"] = t.isoformat()
     except Exception as e:  # never let the watchlist break the main run
@@ -526,10 +539,7 @@ def main():
     from alerts import run_alerts
     out["alerts"] = run_alerts(out, state, CFG)
 
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
-    json.dump(out, open(OUT_PATH, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    json.dump(state, open(STATE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    save(out, state)
     log(f"done in {time.time() - t0:.0f}s")
 
 
