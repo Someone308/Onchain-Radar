@@ -214,8 +214,8 @@
   }
  },
  "smart": {
-  "window_h": 48,
-  "fresh_h": 12,
+  "window_h": 168,
+  "fresh_h": 48,
   "sleep_sec": 0.25,
   "gt_sleep": 2.2,
   "enrich_top": 40,
