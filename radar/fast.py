@@ -70,7 +70,7 @@ def main(fetch=None, now=None):
     prev = _load(OUT, {})
     log("Smart wallets")
     try:
-        S = SMART.smart_layer(fetch, CFG, log, now=now)
+        S = SMART.smart_layer(fetch, CFG, log, now=now, efetch=None if fetch is collect.FETCH else fetch)
     except Exception as e:
         log(f"smart failed: {e!r}")
         S = prev.get("smart")

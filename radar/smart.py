@@ -14,6 +14,58 @@ CHAIN_CODES = {"R": "Robinhood Chain", "I": "Ink", "E": "Elysium"}
 BASE = re.compile(r"^(W?ETH|USDC(\.e)?|USDT0?|USD₮0|USDG|USDe|sUSDe|DAI|GHO|frxUSD|W?BTC|kBTC|cbBTC|wstETH|weETH|USD1|PYUSD|W?HYPE|kHYPE|stHYPE|W?OKB)$", re.I)
 
 
+UA = {"User-Agent": "onchain-radar/1.0 (+https://github.com/Someone308/Onchain-Radar)", "Accept": "application/json"}
+STATS = {"ok": 0, "err": {}}
+
+
+def _get(url):
+    import json, urllib.request, urllib.error
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                STATS["ok"] += 1
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and i < 2:
+                time.sleep(5)
+                continue
+            STATS["err"][str(e.code)] = STATS["err"].get(str(e.code), 0) + 1
+            return None
+        except Exception as e:
+            if i < 2:
+                time.sleep(2)
+                continue
+            STATS["err"][type(e).__name__] = STATS["err"].get(type(e).__name__, 0) + 1
+            return None
+
+
+def pro_fetch(key, chain_ids):
+    """Official Blockscout PRO API (free key from dev.blockscout.com), Etherscan-style
+    account endpoints, reshaped into the REST v2 shape wallet_activity() reads."""
+    def f(url):
+        api, rest = url.split("/addresses/", 1)
+        chain_id = chain_ids.get(api)
+        if not chain_id:
+            return _get(url)
+        addr, tail = rest.split("/", 1)
+        base = f"https://api.blockscout.com/v2/api?chainid={chain_id}&module=account&address={addr}&sort=desc&page=1&offset=100&apikey={key}"
+        if tail.startswith("transactions"):
+            j = _get(base + "&action=txlist")
+            if not j or not isinstance(j.get("result"), list):
+                return None if j is None else {"items": []}
+            return {"items": [{"hash": t["hash"], "status": "ok" if t.get("isError") in ("0", 0, None) else "error",
+                               "timestamp": dt.datetime.fromtimestamp(int(t["timeStamp"]), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000000Z")}
+                              for t in j["result"] if (t.get("from") or "").lower() == addr.lower()]}
+        j = _get(base + "&action=tokentx")
+        if not j or not isinstance(j.get("result"), list):
+            return None if j is None else {"items": []}
+        return {"items": [{"transaction_hash": t["hash"],
+                           "timestamp": dt.datetime.fromtimestamp(int(t["timeStamp"]), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000000Z"),
+                           "token": {"symbol": t.get("tokenSymbol"), "name": t.get("tokenName"), "address_hash": t.get("contractAddress")},
+                           "from": {"hash": t.get("from")}, "to": {"hash": t.get("to")}} for t in j["result"]]}
+    return f
+
+
 def load_wallets(path=None):
     path = path or os.path.join(ROOT, "data", "wallets.txt")
     out = []
@@ -36,8 +88,11 @@ def _ts(s):
 
 def wallet_activity(fetch, api, addr, since, sleep):
     """-> (buys, sells): lists of dicts {t, token, sym, name, tx}"""
-    txs = fetch(f"{api}/addresses/{addr}/transactions?filter=from") or {}
+    txs = fetch(f"{api}/addresses/{addr}/transactions?filter=from")
     time.sleep(sleep)
+    if txs is None:
+        return None
+    txs = txs or {}
     items = txs.get("items") or []
     own = {t.get("hash") for t in items if t.get("status") in (None, "ok")}
     last_tx = max((t.get("timestamp") or "" for t in items), default="") or None
@@ -107,13 +162,16 @@ def gt_tokens(fetch, net, addrs, sleep):
     return res
 
 
-def smart_layer(fetch, cfg, log, now=None, wallets=None):
+def smart_layer(fetch, cfg, log, now=None, wallets=None, efetch=None):
     sc = cfg["smart"]
+    key = os.environ.get("BLOCKSCOUT_API_KEY") or None
+    if efetch is None:
+        efetch = pro_fetch(key, {sc["explorers"][c]: i for c, i in sc["chain_ids"].items() if c in sc["explorers"]}) if key else _get
     now = now or dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(hours=sc["window_h"])
     fresh = now - dt.timedelta(hours=sc["fresh_h"])
     wallets = wallets if wallets is not None else load_wallets()
-    agg, recent, checked, skipped, active7 = {}, [], 0, 0, 0
+    agg, recent, checked, skipped, active7, failed = {}, [], 0, 0, 0, 0
     for w in wallets:
         for chain in w["chains"]:
             api = sc["explorers"].get(chain)
@@ -121,7 +179,11 @@ def smart_layer(fetch, cfg, log, now=None, wallets=None):
                 skipped += 1
                 continue
             try:
-                buys, sells, last_tx = wallet_activity(fetch, api, w["addr"], since, sc["sleep_sec"])
+                res = wallet_activity(efetch, api, w["addr"], since, sc["sleep_sec"])
+                if res is None:
+                    failed += 1
+                    continue
+                buys, sells, last_tx = res
             except Exception as e:  # one bad wallet never breaks the layer
                 log(f"  smart: {w['addr'][:10]} {chain} {e!r}")
                 continue
@@ -170,7 +232,8 @@ def smart_layer(fetch, cfg, log, now=None, wallets=None):
     venues = sorted([{"chain": v["chain"], "dex": v["dex"], "tokens": v["tokens"], "wallets": len(v["wallets"])}
                      for v in lp.values()], key=lambda v: (-v["wallets"], -v["tokens"]))
     recent.sort(key=lambda r: r["t"], reverse=True)
-    log(f"  smart: {checked} wallet-chains checked, {len(toks)} tokens bought, {skipped} skipped (no explorer)")
+    log(f"  smart: explorer ok {STATS['ok']}, errors {STATS['err']}")
+    log(f"  smart: {failed} failed, {checked} wallet-chains checked, {len(toks)} tokens bought, {skipped} skipped (no explorer)")
     return {"asof": now.isoformat(timespec="seconds"), "window_h": sc["window_h"], "fresh_h": sc["fresh_h"],
-            "wallets_total": len(wallets), "checked": checked, "skipped": skipped, "active7": active7,
-            "chains": sorted(sc["explorers"]), "tokens": top, "venues": venues[:12], "recent": recent[:40]}
+            "wallets_total": len(wallets), "checked": checked, "failed": failed, "skipped": skipped, "active7": active7,
+            "chains": sorted(sc["explorers"]), "http": {"ok": STATS["ok"], "err": dict(STATS["err"])}, "tokens": top, "venues": venues[:12], "recent": recent[:40]}
