@@ -38,9 +38,20 @@ def wallet_activity(fetch, api, addr, since, sleep):
     """-> (buys, sells): lists of dicts {t, token, sym, name, tx}"""
     txs = fetch(f"{api}/addresses/{addr}/transactions?filter=from") or {}
     time.sleep(sleep)
-    own = {t.get("hash") for t in (txs.get("items") or []) if t.get("status") in (None, "ok")}
+    items = txs.get("items") or []
+    own = {t.get("hash") for t in items if t.get("status") in (None, "ok")}
+    last_tx = max((t.get("timestamp") or "" for t in items), default="") or None
     tr = fetch(f"{api}/addresses/{addr}/token-transfers?type=ERC-20") or {}
     time.sleep(sleep)
+    # swaps sent by a bot/relayer: the wallet both receives and pays inside one tx
+    ins, outs = set(), set()
+    for x in tr.get("items") or []:
+        h = x.get("transaction_hash")
+        if ((x.get("to") or {}).get("hash") or "").lower() == addr:
+            ins.add(h)
+        if ((x.get("from") or {}).get("hash") or "").lower() == addr:
+            outs.add(h)
+    swaps = ins & outs
     buys, sells = [], []
     for x in tr.get("items") or []:
         t = _ts(x.get("timestamp") or "")
@@ -52,7 +63,7 @@ def wallet_activity(fetch, api, addr, since, sleep):
         if not taddr or BASE.match(sym):
             continue
         txh = x.get("transaction_hash") or x.get("tx_hash")
-        if txh not in own:
+        if txh not in own and txh not in swaps:
             continue
         rec = {"t": t.isoformat(timespec="minutes"), "token": taddr, "sym": sym, "name": tok.get("name"), "tx": txh}
         to = ((x.get("to") or {}).get("hash") or "").lower()
@@ -61,7 +72,7 @@ def wallet_activity(fetch, api, addr, since, sleep):
             buys.append(rec)
         elif fr == addr:
             sells.append(rec)
-    return buys, sells
+    return buys, sells, last_tx
 
 
 def gt_tokens(fetch, net, addrs, sleep):
@@ -102,7 +113,7 @@ def smart_layer(fetch, cfg, log, now=None, wallets=None):
     since = now - dt.timedelta(hours=sc["window_h"])
     fresh = now - dt.timedelta(hours=sc["fresh_h"])
     wallets = wallets if wallets is not None else load_wallets()
-    agg, recent, checked, skipped = {}, [], 0, 0
+    agg, recent, checked, skipped, active7 = {}, [], 0, 0, 0
     for w in wallets:
         for chain in w["chains"]:
             api = sc["explorers"].get(chain)
@@ -110,11 +121,13 @@ def smart_layer(fetch, cfg, log, now=None, wallets=None):
                 skipped += 1
                 continue
             try:
-                buys, sells = wallet_activity(fetch, api, w["addr"], since, sc["sleep_sec"])
+                buys, sells, last_tx = wallet_activity(fetch, api, w["addr"], since, sc["sleep_sec"])
             except Exception as e:  # one bad wallet never breaks the layer
                 log(f"  smart: {w['addr'][:10]} {chain} {e!r}")
                 continue
             checked += 1
+            if last_tx and last_tx >= (now - dt.timedelta(days=7)).isoformat()[:19]:
+                active7 += 1
             for b in buys:
                 a = agg.setdefault(f"{chain}:{b['token']}", {"chain": chain, "token": b["token"], "sym": b["sym"],
                                                             "name": b["name"], "buyers": {}, "sellers": {}, "n_buys": 0,
@@ -159,5 +172,5 @@ def smart_layer(fetch, cfg, log, now=None, wallets=None):
     recent.sort(key=lambda r: r["t"], reverse=True)
     log(f"  smart: {checked} wallet-chains checked, {len(toks)} tokens bought, {skipped} skipped (no explorer)")
     return {"asof": now.isoformat(timespec="seconds"), "window_h": sc["window_h"], "fresh_h": sc["fresh_h"],
-            "wallets_total": len(wallets), "checked": checked, "skipped": skipped,
+            "wallets_total": len(wallets), "checked": checked, "skipped": skipped, "active7": active7,
             "chains": sorted(sc["explorers"]), "tokens": top, "venues": venues[:12], "recent": recent[:40]}

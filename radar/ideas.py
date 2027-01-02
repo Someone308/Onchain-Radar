@@ -69,7 +69,11 @@ def token_candidates(D, S, cfg, now):
         c["src"].add("smart")
         c["smart"] = r
         w = f"{r['wallets']} умн. кошел." + (f" (ядро {r['core']})" if r["core"] else "")
-        c["why"].insert(0, f"{w} купили за {S['window_h']} ч, последняя покупка {_ago(r['last'], now)}")
+        wh = S["window_h"]
+        win = f"{wh // 24} дн." if wh >= 48 else f"{wh} ч"
+        c["why"].insert(0, f"{w} купили за {win}, последняя покупка {_ago(r['last'], now)}")
+        if not r.get("fresh"):
+            c["pts"] -= 10
         if r["exited"] and r["exited"] >= max(1, r["wallets"] / 2):
             c["pts"] -= 15
             c["risks"].append(f"умные уже продают: {r['exited']} из {r['wallets']} вышли")
