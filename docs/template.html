@@ -93,6 +93,23 @@ tr.det td{background:var(--card);white-space:normal}
 #cbtab .mcap{color:light-dark(#9a6b00,#e8c25a);font-weight:600}
 #cbtab .dd{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}#cbtab .dd b{display:block;height:100%;background:var(--dn)}
 #cbtab .sc{display:inline-grid;place-items:center;min-width:34px;height:26px;border-radius:7px;font-weight:700}
+
+.ideas{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.idea{display:flex;flex-direction:column;gap:8px}
+.idea .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.idea h3{font-size:19px;margin:0}
+.idea .sc{font:700 26px/1 Outfit,Inter,sans-serif;text-align:end}.idea .sc small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+.idea .stg{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--card);align-self:flex-start}
+.idea ul{margin:0;padding-inline-start:18px;font-size:14px}.idea ul.rk{color:var(--dn)}.idea ul li{margin:2px 0}
+.idea .lbl{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.idea .mx{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}.idea .mx b{color:var(--ink);font-weight:600}
+.idea .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.idea .btns a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-weight:500}
+.idea .btns a:first-child{background:var(--skyd);color:#fff;border-color:var(--skyd)}
+.idea.s-strong{border-top:4px solid var(--up)}.idea.s-mid{border-top:4px solid var(--acc)}.idea.s-weak{border-top:4px solid var(--line)}
+.themes{margin:0;padding-inline-start:20px;font-size:15px}.themes li{margin:4px 0}
+.sec{margin-top:22px}.sec>h2{font-size:22px;margin-bottom:8px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+details.more summary{cursor:pointer;font-weight:600;padding:8px 0}
 </style>
 </head>
 <body>
@@ -100,11 +117,29 @@ tr.det td{background:var(--card);white-space:normal}
 <header class="top"><div class="w">
  <div class="row1"><h1>Радар ликвидности</h1><div class="meta" id="meta">Загружаю…</div></div>
  <nav class="tabs" aria-label="Разделы">
-  <a href="#overview">Обзор</a><a href="#tokens">Лидеры роста</a><a href="#comeback">Камбэк-лист</a><a href="#chains">Сети</a><a href="#launchpads">Лаунчпады</a><a href="#venues">Площадки</a><a href="#bridges">Мосты</a><a href="#alerts">Сигналы</a><a href="#cases">Кейсы</a>
+  <a href="#today">Сегодня</a><a href="#overview">Обзор</a><a href="#tokens">Лидеры роста</a><a href="#comeback">Камбэк-лист</a><a href="#chains">Сети</a><a href="#launchpads">Лаунчпады</a><a href="#venues">Площадки</a><a href="#bridges">Мосты</a><a href="#alerts">Сигналы</a><a href="#cases">Кейсы</a>
  </nav>
 </div></header>
 
 <main class="w">
+<section class="view" id="v-today">
+ <div class="vh"><h2>Сегодня</h2><span class="mu" id="tdsub"></span></div>
+ <p class="intro">3–5 идей, где сходятся слои радара: покупки умных кошельков, импульс цены, камбэк, приток денег в сеть, рост лаунчпада. Чем больше слоёв совпало, тем выше оценка. Это подсказка, где смотреть, а не совет покупать.</p>
+ <div class="grid ideas" id="tdideas"><p class="empty">Загружаю…</p></div>
+ <details class="more sec"><summary>Другие кандидаты</summary><div class="tbl scroll"><table id="tdcand"><thead><tr><th>Идея</th><th>Оценка</th><th>Стадия</th><th class="hide-m">Почему</th></tr></thead><tbody></tbody></table></div></details>
+ <div class="sec"><h2>Эта неделя: что работает</h2><ul class="themes" id="wkthemes"></ul>
+  <div class="two"><div class="card"><h3>Рост за 7 дней</h3><div class="list" id="wkmov"></div></div>
+  <div class="card"><h3>Лаунчпады, которые разгоняются</h3><div class="list" id="wklp"></div><h3 style="margin-top:14px">Лучшие наши сигналы недели</h3><div class="list" id="wkbest"></div></div></div></div>
+ <div class="sec"><h2>Умные кошельки</h2><p class="intro" id="smsub"></p>
+  <div class="tbl scroll"><table id="smtab"><thead><tr><th>Токен</th><th>Кошельков</th><th>Держат / вышли</th><th>Первая покупка</th><th>Капа</th><th>Ликвидность</th><th class="hide-m">Площадка</th></tr></thead><tbody></tbody></table></div>
+  <div class="two"><div class="card"><h3>Где торгуют умные</h3><div class="list" id="smven"></div></div><div class="card"><h3>Последние сделки</h3><div class="list" id="smfeed"></div></div></div></div>
+ <div class="sec"><h2>Новое за 72 часа</h2><div class="two"><div class="card"><h3>Новые лаунчпады и площадки</h3><div class="list" id="nwlp"></div></div><div class="card"><h3>Новые токены с живой ликвидностью</h3><div class="list" id="nwtok"></div></div></div></div>
+ <div class="sec"><h2>Камбэк: очередь на вход</h2><p class="intro">Токены из камбэк-листа, где сейчас разворот или рост 7д от +20%, ликвидность от $20k и холдеры не уходят. Поддержка = минимум за 7 дней, стоп на 10% ниже.</p>
+  <div class="tbl scroll"><table id="cqtab"><thead><tr><th>Токен</th><th>Капа</th><th>От ATH</th><th>7д</th><th>До ATH</th><th class="hide-m">Холдеры 7д</th><th>Поддержка / стоп</th><th>Живость</th></tr></thead><tbody></tbody></table></div></div>
+ <div class="sec"><h2>Точность сигналов</h2><p class="intro" id="jrsub"></p>
+  <div class="tbl scroll"><table id="jrtab"><thead><tr><th>Тип сигнала</th><th>Всего</th><th>Прошло 24ч</th><th>В плюсе через 24ч</th><th>Медиана 24ч</th><th>Дали x2</th><th>Лучший максимум</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
 <section class="view" id="v-overview">
  <div class="vh"><h2>Где горячо сейчас</h2><span class="mu" id="ovsub"></span></div>
  <p class="intro">Оценка 0–100 по каждой твоей сети: приток стейблов, сколько токенов сделали x2 за 14 дней, медианный рост лидеров, рост DEX-объёма и число покупателей. Нажми карточку, чтобы открыть детали.</p>
@@ -243,6 +278,44 @@ function renderCB(){const C=D.comeback;if(!C||!C.items){$('#cbtab tbody').innerH
  $('#cbtab tbody').innerHTML=ls.map((r,i)=>`<tr class="click" data-i="${i}"><td class="rk">${i+1}</td><td><div class="tk">${logo(r)}<div><span class="sym">${esc(r.sym)}</span> <span class="nm mu">${esc(r.name||'')}</span><div class="sub">${esc(short(r.chain))}${r.age_d!=null?' · '+Math.round(r.age_d)+' дн.':''} ${fl(r.flags||[])}</div></div></div></td><td class="hide-m">${(r.spark||[]).length>2?spark(r.spark,96,30,(r.spark[r.spark.length-1]>=r.spark[0])?'var(--up)':'var(--dn)'):''}</td><td class="num">${esc(fp(r.price))}</td><td class="num mcap">${k(r.mc)}</td><td class="num">${k(r.athmc)}<div class="sub">${esc(r.athd||'')}</div></td><td class="num ${cls(r.dd)}">${pct(r.dd)}<span class="dd"><b style="width:${Math.min(100,Math.abs(r.dd||0))}%"></b></span></td><td class="num ${cls(r.c24)}">${pct(r.c24)}</td><td class="num hide-m ${cls(r.c7)}">${pct(r.c7)}</td><td class="num hide-m">${k(r.v24)}</td><td class="num hide-m">${k(r.liq)}</td><td class="num">${num(r.holders)}${r.holders_chg7!=null?`<div class="sub ${cls(r.holders_chg7)}">${pct(r.holders_chg7)}</div>`:''}</td><td class="num"><span class="sc" style="${scc(r.score)}">${r.score}</span></td></tr>`).join('')||'<tr><td colspan="13" class="mu">Нет токенов под фильтр.</td></tr>';
  $('#cbtab tbody').querySelectorAll('tr.click').forEach(tr=>tr.onclick=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('det')){nx.remove();return}const d=document.createElement('tr');d.className='det';d.innerHTML=`<td colspan="13">${cbDetail(ls[+tr.dataset.i])}</td>`;tr.after(d)})}
 ['#cbsort','#cbdd','#cbliq'].forEach(id=>document.addEventListener('change',e=>{if(e.target.matches(id))renderCB()}));
+
+// ---------- today (fast.json) ----------
+let F=null;
+const lk=L=>(L||[]).filter(x=>x[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
+const sClass=s=>s>=70?'s-strong':s>=50?'s-mid':'s-weak';
+const ago=t=>{if(!t)return'';const h=(Date.now()-new Date(t.length<=16?t+':00Z':t))/36e5;return h<1?'<1 ч назад':h<48?Math.round(h)+' ч назад':Math.round(h/24)+' дн. назад'};
+function ideaCard(i){const m=i.m||{};let mx='';
+ if(i.kind==='token')mx=`<div class="mx"><span>Капа <b>${k(m.mc)}</b></span><span>Ликв. <b>${k(m.liq)}</b></span><span>24ч <b class="${cls(m.ch24)}">${pct(m.ch24)}</b></span><span>7д <b class="${cls(m.ch7)}">${pct(m.ch7)}</b></span>${i.smart?`<span>Умных <b>${i.smart.wallets}</b></span>`:''}</div>`;
+ else if(i.kind==='launchpad')mx=`<div class="mx"><span>Комиссии 7д <b>${k(m.f7)}</b></span><span>н/н <b class="${cls(m.c7)}">${pct(m.c7)}</b></span><span>сутки <b>${k(m.f1)}</b></span></div>`;
+ else mx=`<div class="mx"><span>Стейблы <b>${usd(m.st)}</b></span><span>7д <b class="${cls(m.s7)}">${dusd(m.s7)}</b></span><span>DEX 7д <b class="${cls(m.v7c)}">${pct(m.v7c)}</b></span></div>`;
+ return `<article class="card idea ${sClass(i.score)}"><div class="hd"><div><h3>${esc(i.title)}</h3></div><div class="sc">${i.score}<small>${esc(i.strength)}</small></div></div>
+ <span class="stg">${esc(i.stage)}</span>${mx}
+ <div><div class="lbl">Почему</div><ul>${(i.why||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+ ${(i.risks||[]).length?`<div><div class="lbl">Риски</div><ul class="rk">${i.risks.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+ <div class="btns">${lk(i.links)}</div></article>`}
+function renderToday(){const el=$('#tdideas');if(!F||!F.ideas){el.innerHTML='<p class="empty">Идеи появятся после первого запуска быстрого контура (fast.yml, каждые 20 минут).</p>';return}
+ const I=F.ideas,S=F.smart||{},J=F.journal||{};
+ $('#tdsub').textContent=`Обновлено ${fmtT(F.asof)}`;
+ el.innerHTML=(I.today||[]).length?I.today.map(ideaCard).join(''):'<p class="empty">Сейчас нет идей с достаточной оценкой. Это тоже сигнал: рынок на твоих сетях спокойный.</p>';
+ const rest=(I.candidates||[]).filter(c=>!(I.today||[]).some(t=>t.id===c.id)).slice(0,15);
+ $('#tdcand tbody').innerHTML=rest.map(c=>`<tr><td><b>${esc(c.title)}</b><div class="links">${lk(c.links)}</div></td><td>${c.score}</td><td>${esc(c.stage)}</td><td class="hide-m" style="white-space:normal;text-align:start">${esc((c.why||[]).slice(0,2).join('; '))}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Нет</td></tr>';
+ const W=I.week||{};
+ $('#wkthemes').innerHTML=(W.themes||[]).map(t=>`<li>${esc(t)}</li>`).join('')||'<li class="mu">Мало данных.</li>';
+ $('#wkmov').innerHTML=(W.movers||[]).map(r=>`<div class="it" style="cursor:default"><span><span class="sym">${esc(r.sym)}</span> <span class="sub">${esc(short(r.chain))} · ${k(r.mc)} · ${esc(r.dex)}</span><div class="links">${lk(r.links)}</div></span><span class="${cls(r.ch7)}">${pct(r.ch7)}</span></div>`).join('')||'<p class="empty">Нет</p>';
+ $('#wklp').innerHTML=(W.launchpads||[]).map(p=>`<div class="it" style="cursor:default"><span>${esc(p.n)} <span class="sub">${esc(p.chains.map(short).join(', '))} · ${k(p.f7)} за 7д</span></span><span class="${cls(p.c7)}">${pct(p.c7)}</span></div>`).join('')||'<p class="empty">Нет</p>';
+ $('#wkbest').innerHTML=(W.journal_best||[]).map(b=>`<div class="it" style="cursor:default"><span><span class="sym">${esc(b.sym)}</span> <span class="sub">${esc(b.type_name)} · ${esc(short(b.chain))} · ${esc(fmtT(b.t0))}</span></span><span class="up">макс ${pct(b.max)}</span></div>`).join('')||'<p class="empty">Журнал только начал копиться. Через несколько дней здесь будут сигналы, которые отработали.</p>';
+ $('#smsub').textContent=S.checked?`Проверено ${S.checked} пар кошелёк-сеть из ${S.wallets_total} проверенных трейдеров (${(S.chains||[]).map(short).join(', ')}), окно ${S.window_h} ч. Покупка = токен пришёл на кошелёк в транзакции, которую кошелёк отправил сам. Elysium пока без открытого API обозревателя.`:'Данные появятся после первого запуска быстрого контура.';
+ $('#smtab tbody').innerHTML=(S.tokens||[]).slice(0,20).map(r=>`<tr><td><span class="sym">${esc(r.sym)}</span> <span class="sub">${esc(short(r.chain))}</span><div class="links">${lk(r.links)}</div></td><td><b>${r.wallets}</b>${r.core?` <span class="sub">ядро ${r.core}</span>`:''}</td><td>${r.holding} / <span class="${r.exited?'dn':''}">${r.exited}</span></td><td>${esc(ago(r.first))}</td><td>${k(r.mc)}</td><td>${k(r.liq)}</td><td class="hide-m">${esc(r.dex||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="mu">За окно покупок нет.</td></tr>';
+ $('#smven').innerHTML=(S.venues||[]).map(v=>`<div class="it" style="cursor:default"><span>${esc(v.dex)} <span class="sub">${esc(short(v.chain))}</span></span><span>${v.wallets} кош. · ${v.tokens} ток.</span></div>`).join('')||'<p class="empty">Нет</p>';
+ $('#smfeed').innerHTML=(S.recent||[]).slice(0,15).map(r=>`<div class="it" style="cursor:default"><span><span class="${r.side==='buy'?'up':'dn'}">${r.side==='buy'?'купил':'продал'}</span> <span class="sym">${esc(r.sym)}</span> <span class="sub">${esc(short(r.chain))} · ${esc(r.wallet.slice(0,8))}… ${r.q==='core'?'ядро':''}</span></span><span class="sub">${esc(ago(r.t))}</span></div>`).join('')||'<p class="empty">Нет</p>';
+ const N=I.new72||{};
+ $('#nwlp').innerHTML=[...(N.chains||[]).map(c=>`<div class="it" style="cursor:default"><span><b>Новая сеть ${esc(c.n)}</b> <span class="sub">с ${esc(c.born)} · стейблы ${usd(c.st)}</span></span><span class="${cls(c.s7)}">${dusd(c.s7)}</span></div>`),...(N.launchpads||[]).map(p=>`<div class="it" style="cursor:default"><span>${p.target?'<span class="tag hot">твоя сеть</span> ':''}${esc(p.n)} <span class="sub">с ${esc(p.first)} · ${esc((p.chains||[]).map(short).join(', '))}</span></span><span>${k(p.f1)}/сутки</span></div>`),...(N.venues||[]).map(v=>`<div class="it" style="cursor:default"><span>${v.launchpad_like?'<span class="tag hot">лаунчпад?</span> ':''}${esc(v.dex)} <span class="sub">${esc(short(v.chain))} · ${v.liquid} живых пулов</span></span><span>${k(v.v24)}</span></div>`)].join('')||'<p class="empty">За 72 часа ничего нового с реальной активностью.</p>';
+ $('#nwtok').innerHTML=(N.tokens||[]).map(r=>`<div class="it" style="cursor:default"><span><span class="sym">${esc(r.sym)}</span> <span class="sub">${esc(short(r.chain))} · с ${esc(r.created)} · капа ${k(r.mc)} · ликв. ${k(r.liq)} · ${num(r.buyers)} покуп.</span><div class="links">${lk(r.links)}</div></span><span>${k(r.v24)}</span></div>`).join('')||'<p class="empty">Нет</p>';
+ $('#cqtab tbody').innerHTML=(I.cbqueue||[]).map(r=>`<tr><td><span class="sym">${esc(r.sym)}</span> <span class="sub">${esc(short(r.chain))}</span> ${(r.flags||[]).map(f=>`<span class="tag ${f==='мало ликвидности'?'nat':'hot'}">${esc(f)}</span>`).join(' ')}<div class="links">${lk(r.links)}</div></td><td>${k(r.mc)}</td><td class="dn">${pct(r.dd)}</td><td class="${cls(r.c7)}">${pct(r.c7)}</td><td>${r.to_ath_x?'x'+r.to_ath_x:'н/д'}</td><td class="hide-m ${cls(r.holders_chg7)}">${pct(r.holders_chg7)}</td><td>${esc(fp(r.low7))} / ${esc(fp(r.stop))}</td><td>${r.score??'н/д'}</td></tr>`).join('')||'<tr><td colspan="8" class="mu">Сейчас разворотов нет.</td></tr>';
+ $('#jrsub').textContent=J.since?`Каждая идея с оценкой от 45 и каждый сигнал токена записываются с ценой входа, потом цена проверяется через 1 ч, 24 ч и 7 дней. Журнал ведётся с ${fmtT(J.since)}, записей: ${J.total}. Через 2–3 недели станет видно, каким сигналам верить.`:'Журнал начнёт копиться после первого запуска быстрого контура.';
+ $('#jrtab tbody').innerHTML=(J.stats||[]).map(r=>`<tr><td>${esc(r.name)}</td><td>${r.n}</td><td>${r.closed24}</td><td>${r.hit24==null?'н/д':r.hit24+'%'}</td><td class="${cls(r.med24)}">${pct(r.med24)}</td><td>${r.x2}</td><td class="${cls(r.best_max)}">${pct(r.best_max)}</td></tr>`).join('')||'<tr><td colspan="7" class="mu">Пока нет закрытых сигналов.</td></tr>';
+}
+
 function render(){
  const T=D.targets,now=new Date(D.asof);
  $('#meta').textContent=`Обновлено ${fmtT(D.asof)} · DefiLlama ${fmtT(D.llama_asof)}`;
@@ -302,8 +375,8 @@ function render(){
 }
 
 // routing
-const views=['overview','tokens','comeback','chains','launchpads','venues','bridges','alerts','cases'];
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'overview';views.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='cases')drawCases()}
+const views=['today','overview','tokens','comeback','chains','launchpads','venues','bridges','alerts','cases'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'today';views.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='cases')drawCases()}
 addEventListener('hashchange',route);
 
 // case charts
@@ -328,6 +401,9 @@ function drawCases(){if(casesDone)return;casesDone=true;$('#caselist').innerHTML
 
 route();
 const load=()=>(window.RADAR_DATA?Promise.resolve(window.RADAR_DATA):fetch('data/latest.json?t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));
+const loadF=()=>(window.RADAR_FAST?Promise.resolve(window.RADAR_FAST):fetch('data/fast.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null));
+loadF().then(f=>{F=f;try{renderToday()}catch(e){console.error(e)}});
+if(!window.RADAR_FAST)setInterval(()=>loadF().then(f=>{if(f){F=f;renderToday()}}),5*60*1000);
 load().then(d=>{D=d;render()}).catch(e=>{const el=$('#err');el.style.display='block';el.textContent='Не удалось загрузить данные ('+e.message+').'});
 if(!window.RADAR_DATA)setInterval(()=>fetch('data/latest.json?t='+Date.now()).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{}),10*60*1000);
 }
