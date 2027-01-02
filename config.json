@@ -212,5 +212,31 @@
     "0xe107e5d99910f544f88ef961e3ca6d88f06f29dd"
    ]
   }
+ },
+ "smart": {
+  "window_h": 48,
+  "fresh_h": 12,
+  "sleep_sec": 0.25,
+  "gt_sleep": 2.2,
+  "enrich_top": 40,
+  "explorers": {
+   "Ink": "https://explorer.inkonchain.com/api/v2",
+   "Robinhood Chain": "https://robinhoodchain.blockscout.com/api/v2"
+  }
+ },
+ "ideas": {
+  "min_liq": 20000,
+  "mom_min_ch7": 30,
+  "mom_min_buyers": 30,
+  "chain_min_heat": 50,
+  "lp_min_growth": 50,
+  "lp_min_f7": 10000,
+  "lp_new_min_f7": 5000,
+  "today_min_score": 45,
+  "today_max": 5,
+  "today_max_tokens": 3,
+  "journal_min_score": 45,
+  "tg_min_score": 70,
+  "tg_max_per_day": 3
  }
 }
