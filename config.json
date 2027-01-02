@@ -222,6 +222,10 @@
   "explorers": {
    "Ink": "https://explorer.inkonchain.com/api/v2",
    "Robinhood Chain": "https://robinhoodchain.blockscout.com/api/v2"
+  },
+  "chain_ids": {
+   "Ink": 57073,
+   "Robinhood Chain": 4663
   }
  },
  "ideas": {
